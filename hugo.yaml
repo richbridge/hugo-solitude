@@ -1,0 +1,544 @@
+baseURL: http://localhost:1313/
+title: 樊尘刹记
+theme: solitude
+locale: zh-CN
+defaultContentLanguage: zh-cn
+timeZone: Asia/Shanghai
+enableRobotsTXT: true
+enableGitInfo: false
+uglyURLs:
+  posts: true
+
+module:
+  hugoVersion:
+    min: 0.164.0
+
+pagination:
+  pagerSize: 10
+
+permalinks:
+  posts: /p/:slug
+
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+mediaTypes:
+  application/x-solitude-search:
+    suffixes: [xml]
+  application/x-solitude-links:
+    suffixes: [json]
+
+outputFormats:
+  Search:
+    mediaType: application/x-solitude-search
+    baseName: search
+    isPlainText: false
+    notAlternative: true
+  Links:
+    mediaType: application/x-solitude-links
+    baseName: links
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: [HTML, RSS, Search, Links]
+  section: [HTML, RSS]
+  taxonomy: [HTML, RSS]
+  term: [HTML, RSS]
+
+menus:
+  main:
+    - name: 文库
+      identifier: library
+      weight: 10
+    - name: 友链
+      identifier: friends
+      weight: 20
+    - name: 项目
+      identifier: personal
+      weight: 30
+    - name: 全部文章
+      pageRef: /archives
+      parent: library
+      weight: 10
+      params:
+        icon: fas fa-folder-closed
+    - name: 全部分类
+      pageRef: /categories
+      parent: library
+      weight: 20
+      params:
+        icon: fas fa-clone
+    - name: 全部标签
+      pageRef: /tags
+      parent: library
+      weight: 30
+      params:
+        icon: fas fa-tags
+    - name: 友情链接
+      pageRef: /links
+      parent: friends
+      weight: 10
+      params:
+        icon: fas fa-link
+    - name: 宝藏博主
+      parent: friends
+      weight: 20
+      params:
+        action: travelling
+        icon: fas fa-gift
+    - name: 我的装备
+      pageRef: /equipment
+      parent: personal
+      weight: 10
+      params:
+        icon: fas fa-cogs
+    - name: 关于主题
+      pageRef: /about
+      parent: personal
+      weight: 20
+      params:
+        icon: fas fa-user
+
+params:
+  _merge: deep
+  author:
+    name: Solitude
+    email: solitude@example.org
+  description: Solitude Hugo 主题演示、配置指南与前端实践
+  solitude:
+    site:
+      name:
+        class: text
+        custom: Solitude
+      icon: /img/logo.png
+    nav:
+      group:
+        项目:
+          - name: Solitude
+            url: https://github.com/everfu/hugo-solitude
+            icon: /img/logo.png
+          - name: 官方文档
+            url: https://solitude.js.org/
+            icon: /img/logo.png
+      right:
+        random: true
+        custom: []
+    hometop:
+      enable: true
+      banner:
+        title: 用 Solitude<br>记录与创造
+        desc: Hugo 主题演示、配置指南与前端实践
+        icon: {}
+      group: {}
+      recommendList:
+        - title: 开始使用 Solitude Hugo
+          url: /p/getting-started.html
+          cover: /img/demo/cover-getting-started-v2.webp
+          label: 迁移指南
+          color: "#3b82f6"
+        - title: 配置首页推荐与侧栏组合
+          url: /p/homepage-and-aside.html
+          cover: /img/demo/cover-pagination-v2.webp
+          label: 配置指南
+          color: "#16a34a"
+    aside:
+      position: 1
+      home:
+        noSticky: about
+        Sticky: newest_comment,allInfo
+      post:
+        noSticky: about
+        Sticky: newestPost,newest_comment,allInfo
+      page:
+        noSticky: about
+        Sticky: newestPost,newest_comment,allInfo
+      my_card:
+        author:
+          img: https://github.com/everfu.png
+          emoji: "😊"
+          sticker:
+        description: 简洁、优雅、功能丰富的 Hugo 主题。
+        content: 这里集中展示页面能力、配置方式与真实使用示例。
+        state:
+          morning: Good morning
+          noon: Good noon
+          afternoon: Good afternoon
+          night: Good evening
+          goodnight: Good night
+        witty_words: [让内容自然成为主角, 从一个配置开始, 保持克制与表达]
+        information:
+          - name: GitHub
+            url: https://github.com/everfu/hugo-solitude
+            icon: fab fa-github
+      toc:
+        post: true
+        page: false
+        vague: true
+      tags:
+        enable: true
+        limit: 20
+        highlight_list: []
+      siteinfo:
+        postcount: true
+        wordcount: true
+        updatetime: true
+        runtimeenable: true
+        runtime: 2023-04-20 00:00:00
+    page:
+      error: true
+      tags: true
+      categories: true
+      archives: 0
+      links:
+        async_threshold: 200
+      default:
+        cover: [/img/default.avif]
+    post:
+      default:
+        cover: [/img/default.avif]
+        locate: China
+        copyright:
+          enable: true
+          author: /img/logo.png
+          author_background: /img/demo/cover-shortcodes-v2.webp
+          license: CC BY-NC-SA 4.0
+          licenurl: https://creativecommons.org/licenses/by-nc-sa/4.0/
+      meta:
+        date: true
+        updated: true
+        locate: true
+        wordcount: true
+        readtime: true
+        pv: true
+        comment: true
+      award:
+        enable: true
+        list:
+          - name: Demo
+            qrcode: /img/demo/reward-qr.svg
+      share:
+        enable: false
+        list: []
+      rss: /index.xml
+      covercolor:
+        enable: true
+        mode: local
+        api: https://api.qjqq.cn/api/Imgcolor?img=
+        time: 43200000
+    theme_color:
+      dark: "#ffc848"
+      light: "#425aef"
+      nav_hover_text:
+        dark: "#1b1c20"
+        light: "#ffffff"
+    display_mode:
+      type: auto
+    font:
+      font_size: 16px
+      code_font_size: 16px
+      font_family: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      code_font_family: "ui-monospace, SFMono-Regular, Menlo, monospace"
+    index_post_list:
+      direction: column
+      column: 2
+      cover: both
+    related_post:
+      enable: true
+      limit: 3
+      date_type: created
+    expire:
+      enable: false
+      time: 30
+      position: top
+      text_prev: 本文最后更新于
+      text_next: 天前，部分内容可能已经失效。
+    right_menu:
+      enable: true
+      exclude:
+        - music
+      commentBarrage: true
+      ctrlOriginalMenu: false
+      translate: false
+      music: false
+      limit: 50
+      author: "Author: "
+      link: "Link: "
+      source: "Source: Solitude"
+      info: ""
+      img_error: Unable to download image
+      mode:
+        dark: Dark mode
+        light: Light mode
+      barrage:
+        open: Show comment barrage
+        close: Hide comment barrage
+      custom_list: []
+    copy:
+      enable: true
+      copyright:
+        enable: false
+        limit: 50
+    mermaid: true
+    chart: true
+    typeit: true
+    console:
+      enable: true
+      recentComment:
+        enable: true
+        storage: 0.2
+      card:
+        tags: true
+        archive: month
+    translate:
+      enable: false
+      defaultEncoding: 2
+      translateDelay: 0
+    rightside:
+      enable: true
+      hide:
+        enable: true
+        translate: true
+        mode: true
+        aside: true
+    footer:
+      randomlink: false
+      information:
+        author: /img/logo.png
+        left:
+          - name: GitHub
+            url: https://github.com/everfu/hugo-solitude
+            icon: fab fa-github
+        right:
+          - name: 订阅
+            url: /index.xml
+            icon: fas fa-rss
+      group:
+        探索:
+          - name: 文章
+            url: /archives/
+          - name: 分类
+            url: /categories/
+          - name: 标签
+            url: /tags/
+        项目:
+          - name: 官方文档
+            url: https://solitude.js.org/
+          - name: GitHub
+            url: https://github.com/everfu/hugo-solitude
+        关于:
+          - name: 友链
+            url: /links/
+          - name: 关于主题
+            url: /about/
+      links:
+        - name: 订阅
+          url: /index.xml
+      beian: []
+    errorpage:
+      img: /img/404.avif
+      text: =awa= Page Not Found
+      recommendList: true
+    capsule:
+      enable: true
+      id: "8407304077"
+      server: netease
+      type: playlist
+      volume: 0.8
+    music:
+      enable: true
+      id: "8407304077"
+      server: netease
+      type: playlist
+      volume: 0.8
+      mutex: true
+      order: list
+    meting_api: https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r
+    keyboard:
+      enable: true
+      list:
+        - modifier: shift
+          key: K
+          action: toggleKeyboard
+        - modifier: shift
+          key: A
+          action: showConsole
+        - modifier: shift
+          key: M
+          action: musicToggle
+        - modifier: shift
+          key: D
+          action: toggleTheme
+        - modifier: mod
+          key: F
+          action: openSearch
+        - modifier: shift
+          key: R
+          action: randomPost
+        - name: 返回首页
+          modifier: shift
+          key: H
+          url: ./
+        - name: 友链页面
+          modifier: shift
+          key: L
+          url: links/
+    lazyload:
+      enable: true
+      field: site
+      placeholder: ""
+      errorimg: /img/error_load.avif
+    loading:
+      fullpage: false
+      pace: true
+    highlight:
+      _merge: shallow
+      enable: true
+      copy: true
+      line_numbers: true
+      max_height: 360
+      themes:
+        light: github-light
+        dark: github-dark
+    lightbox: fancybox
+    memorial:
+      enable: false
+      date: []
+    katex:
+      enable: true
+      per_page: true
+      copytex: true
+    pwa:
+      enable: false
+      manifest: /manifest.json
+      theme_color: "#425aef"
+      mask_icon: /img/pwa/favicon.png
+      apple_touch_icon: /img/pwa/favicon.png
+      favicon_32_32: /img/pwa/favicon_32.png
+      favicon_16_16: /img/pwa/favicon_16.png
+      bookmark_icon: /img/pwa/favicon.png
+    comment:
+      use: valine
+      commentBarrage: true
+      lazyload: false
+      count: true
+      sidebar: true
+      pv: true
+      avatar: https://weavatar.com
+      hot_tip:
+        enable: false
+        count: 3
+      newest_comment:
+        enable: true
+        storage: 0.5
+        limit: 5
+    twikoo:
+      envId: ""
+      region: ""
+      style: true
+      accessToken: ""
+      option: {}
+    waline:
+      serverURL: ""
+      pageview: false
+      option: {}
+    valine:
+      appId: lUYWcy5GblLUZOCvcSdDiLP9-gzGzoHsz
+      appKey: nKcAGPsR1ydwQjEFZcMFNGJG
+      serverURLs: https://luywcy5g.lc-cn-n1-shared.com
+      avatar: https://weavatar.com/avatar/
+      visitor: true
+      style: true
+      option: {}
+    artalk:
+      server: ""
+      site: ""
+      option: {}
+    giscus:
+      repo: ""
+      repo_id: ""
+      category_id: ""
+      mapping: pathname
+      theme:
+        light: light
+        dark: dark
+      option: {}
+    search:
+      enable: true
+      type: local
+      tags: []
+      local:
+        preload: true
+        CDN: /search.xml
+      algolia:
+        appId: ""
+        apiKey: ""
+        indexName: ""
+        hits:
+          per_page: 6
+      docsearch:
+        appId: ""
+        apiKey: ""
+        indexName: ""
+        placeholder: ""
+        option: {}
+    envelope:
+      enable: true
+      line: 6
+      speed: 20
+      hover: true
+      loop: true
+      page: /message/
+    brevity:
+      enable: true
+      page: /brevity/
+      home_mini: false
+      music: false
+      style: 1
+      strip: 30
+    recent_comments:
+      enable: true
+      limit: 50
+      cache: 0.2
+      page: /recentcomments/
+    verify_site: []
+    extends:
+      head: []
+      body: []
+    cdn:
+      shiki: https://esm.sh/shiki@4.4.3
+      fontawesome: https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css
+      pjax: https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js
+      snackbar: https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js
+      lazyload: https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js
+      fancyapps_css: https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.css
+      fancyapps_js: https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.js
+      mermaid: https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js
+      chart: https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js
+      abcjs: https://cdn.jsdelivr.net/npm/abcjs@6.6.4/dist/abcjs-basic-min.js
+      typeit: https://cdn.jsdelivr.net/npm/typeit@8.8.7/dist/index.umd.min.js
+      katex_css: https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css
+      katex_copytex: https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/copy-tex.min.js
+      aplayer_css: https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css
+      aplayer_js: https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js
+      meting_js: https://cdn.jsdelivr.net/npm/meting@2.0.2/dist/Meting.min.js
+      colorthief: https://cdn.jsdelivr.net/npm/colorthief@3.4.0/dist/umd/color-thief.global.min.js
+      twikoo: https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js
+      waline_css: https://cdn.jsdelivr.net/npm/@waline/client@3.6.0/dist/waline.css
+      waline: https://cdn.jsdelivr.net/npm/@waline/client@3.6.0/dist/waline.umd.js
+      valine: https://cdn.jsdelivr.net/npm/valine@1.5.3/dist/Valine.min.js
+      blueimp_md5: https://cdn.jsdelivr.net/npm/blueimp-md5@2.19.0/js/md5.min.js
+      artalk_css: https://cdn.jsdelivr.net/npm/artalk@2.9.1/dist/Artalk.css
+      artalk: https://cdn.jsdelivr.net/npm/artalk@2.9.1/dist/Artalk.js
+      algoliasearch: https://cdn.jsdelivr.net/npm/algoliasearch@5.46.3/dist/lite/builds/browser.umd.js
+      instantsearch_css: https://cdn.jsdelivr.net/npm/instantsearch.css@8.9.0/themes/satellite-min.css
+      instantsearch: https://cdn.jsdelivr.net/npm/instantsearch.js@4.84.0/dist/instantsearch.production.min.js
+      docsearch_css: https://cdn.jsdelivr.net/npm/@docsearch/css@4.5.0/dist/style.css
+      docsearch_js: https://cdn.jsdelivr.net/npm/@docsearch/js@4.5.0/dist/umd/index.js
