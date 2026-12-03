@@ -1,4 +1,4 @@
-TODAY=$(date +%Y-%m-%d)
+TODAY=$(date +%Y%m%d)
 
 git add .
 
