@@ -17,7 +17,7 @@ pagination:
   pagerSize: 10
 
 permalinks:
-  posts: /p/:slug
+  posts: /r/:slug
 
 taxonomies:
   category: categories
@@ -100,7 +100,7 @@ menus:
       weight: 10
       params:
         icon: fas fa-cogs
-    - name: 关于主题
+    - name: 关于
       pageRef: /about
       parent: personal
       weight: 20
@@ -110,24 +110,27 @@ menus:
 params:
   _merge: deep
   author:
-    name: Solitude
-    email: solitude@example.org
-  description: Solitude Hugo 主题演示、配置指南与前端实践
+    name: richfan
+    email: richffan@outlook.com
+  description: 久坐樊笼里，复得返自然
   solitude:
     site:
       name:
         class: text
-        custom: Solitude
-      icon: /img/logo.png
+        custom: 樊尘刹记
+      icon: https://files.seeusercontent.com/2026/04/08/jo2D/logo.png
     nav:
       group:
         项目:
-          - name: Solitude
-            url: https://github.com/everfu/hugo-solitude
-            icon: /img/logo.png
-          - name: 官方文档
-            url: https://solitude.js.org/
-            icon: /img/logo.png
+          - name: 安知鱼
+            url: https://richfan.eu.org
+            icon: https://files.seeusercontent.com/2026/04/08/jo2D/logo.png
+          - name: 题库
+            url: https://richfan.site
+            icon: https://files.seeusercontent.com/2026/04/08/jo2D/logo.png
+          - name: 数智
+            url: https://2629252.xyz
+            icon: https://files.seeusercontent.com/2026/04/08/jo2D/logo.png
       right:
         random: true
         custom: []
@@ -162,10 +165,10 @@ params:
         Sticky: newestPost,newest_comment,allInfo
       my_card:
         author:
-          img: https://github.com/everfu.png
+          img: https://files.seeusercontent.com/2026/03/11/Guv4/avatar.avif
           emoji: "😊"
           sticker:
-        description: 简洁、优雅、功能丰富的 Hugo 主题。
+        description: 学习、记录、分享
         content: 这里集中展示页面能力、配置方式与真实使用示例。
         state:
           morning: Good morning
@@ -176,7 +179,7 @@ params:
         witty_words: [让内容自然成为主角, 从一个配置开始, 保持克制与表达]
         information:
           - name: GitHub
-            url: https://github.com/everfu/hugo-solitude
+            url: https://github.com/richbridge
             icon: fab fa-github
       toc:
         post: true
@@ -191,7 +194,7 @@ params:
         wordcount: true
         updatetime: true
         runtimeenable: true
-        runtime: 2023-04-20 00:00:00
+        runtime: 2020-01-01 00:00:00
     page:
       error: true
       tags: true
@@ -207,7 +210,7 @@ params:
         locate: China
         copyright:
           enable: true
-          author: /img/logo.png
+          author: https://files.seeusercontent.com/2026/04/08/jo2D/logo.png
           author_background: /img/demo/cover-shortcodes-v2.webp
           license: CC BY-NC-SA 4.0
           licenurl: https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -222,8 +225,8 @@ params:
       award:
         enable: true
         list:
-          - name: Demo
-            qrcode: /img/demo/reward-qr.svg
+          - name: 公众号
+            qrcode: https://files.seeusercontent.com/2026/03/11/Mkm7/qr-wx-mp_s.webp
       share:
         enable: false
         list: []
@@ -311,10 +314,10 @@ params:
     footer:
       randomlink: false
       information:
-        author: /img/logo.png
+        author: https://files.seeusercontent.com/2026/04/08/jo2D/logo.png
         left:
           - name: GitHub
-            url: https://github.com/everfu/hugo-solitude
+            url: https://github.com/richbridge
             icon: fab fa-github
         right:
           - name: 订阅
@@ -330,9 +333,9 @@ params:
             url: /tags/
         项目:
           - name: 官方文档
-            url: https://solitude.js.org/
+            url: https://fanrich.eu.org
           - name: GitHub
-            url: https://github.com/everfu/hugo-solitude
+            url: https://github.com/richbridge
         关于:
           - name: 友链
             url: /links/
@@ -425,7 +428,7 @@ params:
       favicon_16_16: /img/pwa/favicon_16.png
       bookmark_icon: /img/pwa/favicon.png
     comment:
-      use: valine
+      use: giscus
       commentBarrage: true
       lazyload: false
       count: true

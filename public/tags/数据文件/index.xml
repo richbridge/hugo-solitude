@@ -7,10 +7,10 @@
 		<generator>Hugo</generator>
 		<language>zh-CN</language>
 		
-			<managingEditor>solitude@example.org (Solitude)</managingEditor>
+			<managingEditor>richffan@outlook.com (richfan)</managingEditor>
 		
 		
-			<webMaster>solitude@example.org (Solitude)</webMaster>
+			<webMaster>richffan@outlook.com (richfan)</webMaster>
 		
 		
 		
@@ -19,9 +19,9 @@
 			<atom:link href="http://localhost:1313/tags/%E6%95%B0%E6%8D%AE%E6%96%87%E4%BB%B6/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>用数据文件构建特色页面</title>
-				<link>http://localhost:1313/p/feature-pages.html</link>
-				<pubDate>Sun, 23 Aug 2026 10:00:00 +0800</pubDate><author>solitude@example.org (Solitude)</author>
-				<guid>http://localhost:1313/p/feature-pages.html</guid>
+				<link>http://localhost:1313/r/feature-pages.html</link>
+				<pubDate>Sun, 23 Aug 2026 10:00:00 +0800</pubDate><author>richffan@outlook.com (richfan)</author>
+				<guid>http://localhost:1313/r/feature-pages.html</guid>
 				<description>&lt;p&gt;Solitude 的特色页面使用 Hugo 分支包与数据文件协作：&lt;code&gt;_index.md&lt;/code&gt; 决定页面地址和类型，&lt;code&gt;data/&lt;/code&gt; 中的 YAML 保存可重复维护的内容。调整数据即可更新页面，无需复制模板。&lt;/p&gt;&#xA;&lt;h2 id=&#34;创建页面入口&#34;&gt;创建页面入口&lt;/h2&gt;&#xA;&lt;p&gt;以装备页为例，创建 &lt;code&gt;content/equipment/_index.md&lt;/code&gt;：&lt;/p&gt;&#xA;&lt;figure class=&#34;code-block&#34; data-code-block data-language=&#34;yaml&#34;&gt;&#xD;&#xA;  &lt;figcaption class=&#34;code-block__toolbar&#34;&gt;&#xD;&#xA;    &lt;span class=&#34;code-block__language&#34;&gt;yaml&lt;/span&gt;&#xD;&#xA;      &lt;button class=&#34;code-block__copy&#34; type=&#34;button&#34; data-code-copy&gt;复制&lt;/button&gt;&#xD;&#xA;  &lt;/figcaption&gt;&#xD;&#xA;  &lt;div class=&#34;code-block__viewport&#34;&gt;&#xD;&#xA;    &lt;pre class=&#34;code-block__fallback&#34; tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-yaml&#34;&gt;---&#xD;&#xA;title: 我的装备&#xD;&#xA;type: kit&#xD;&#xA;data: kit&#xD;&#xA;aliases:&#xD;&#xA;  - /kit/&#xD;&#xA;---&lt;/code&gt;&lt;/pre&gt;&#xD;&#xA;  &lt;/div&gt;&#xD;&#xA;  &lt;button class=&#34;code-block__expand&#34; type=&#34;button&#34; data-code-expand hidden&gt;展开全部&lt;/button&gt;&#xD;&#xA;&lt;/figure&gt;&#xD;&#xA;&lt;p&gt;&lt;code&gt;type&lt;/code&gt; 用于选择 Solitude 的专用模板；&lt;code&gt;data&lt;/code&gt; 可以把默认的 &lt;code&gt;data/kit.yaml&lt;/code&gt; 改成其他文件名。关于、友链和即刻短文分别使用 &lt;code&gt;about&lt;/code&gt;、&lt;code&gt;links&lt;/code&gt; 与 &lt;code&gt;brevity&lt;/code&gt; 类型。&lt;/p&gt;&#xA;&lt;h2 id=&#34;关于页的模块顺序&#34;&gt;关于页的模块顺序&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;data/about.yaml&lt;/code&gt; 必须使用模块化的 &lt;code&gt;sections&lt;/code&gt; 数组，列表顺序就是最终展示顺序：&lt;/p&gt;&#xA;&lt;figure class=&#34;code-block&#34; data-code-block data-language=&#34;yaml&#34;&gt;&#xD;&#xA;  &lt;figcaption class=&#34;code-block__toolbar&#34;&gt;&#xD;&#xA;    &lt;span class=&#34;code-block__language&#34;&gt;yaml&lt;/span&gt;&#xD;&#xA;      &lt;button class=&#34;code-block__copy&#34; type=&#34;button&#34; data-code-copy&gt;复制&lt;/button&gt;&#xD;&#xA;  &lt;/figcaption&gt;&#xD;&#xA;  &lt;div class=&#34;code-block__viewport&#34;&gt;&#xD;&#xA;    &lt;pre class=&#34;code-block__fallback&#34; tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-yaml&#34;&gt;title: 关于 Solitude&#xD;&#xA;sections:&#xD;&#xA;  - type: intro&#xD;&#xA;    greeting: 你好，欢迎了解 Solitude&#xD;&#xA;    name_prefix: 这是&#xD;&#xA;    name: Solitude&#xD;&#xA;    description: 一款专注内容体验的 Hugo 主题&#xD;&#xA;&#xD;&#xA;  - type: values&#xD;&#xA;    motto:&#xD;&#xA;      label: 设计原则&#xD;&#xA;      prefix: 内容优先&#xD;&#xA;      content: 克制表达&#xD;&#xA;    expertise:&#xD;&#xA;      label: 主题能力&#xD;&#xA;      prefix: 专注于&#xD;&#xA;      specialist: 阅读体验&#xD;&#xA;      content: 长期维护&#xD;&#xA;      level: 原生&lt;/code&gt;&lt;/pre&gt;&#xD;&#xA;  &lt;/div&gt;&#xD;&#xA;  &lt;button class=&#34;code-block__expand&#34; type=&#34;button&#34; data-code-expand hidden&gt;展开全部&lt;/button&gt;&#xD;&#xA;&lt;/figure&gt;&#xD;&#xA;&lt;p&gt;主题只接受已经定义的模块类型，未知类型会让构建明确失败。项目示例使用项目历程和技术能力，不使用个人履历作为默认数据。&lt;/p&gt;</description>
 			</item>
 	</channel>

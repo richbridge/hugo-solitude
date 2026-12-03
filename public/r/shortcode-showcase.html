@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+  (() => {
+    let mode = "auto";
+    try {
+      const stored = JSON.parse(localStorage.getItem("theme"));
+      if (stored?.value && (!stored.expiry || stored.expiry > Date.now())) mode = stored.value;
+      else if (stored) localStorage.removeItem("theme");
+    } catch (_) {
+      localStorage.removeItem("theme");
+    }
+    if (mode === "auto") mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = mode === "dark" ? "dark" : "light";
+  })();
+</script>
+<meta name="description" content="从基本写法、参数说明到实际效果，系统了解 Solitude Hugo 内置 shortcode。">
+<meta name="generator" content="Hugo 0.171.0">
+<title>Solitude Hugo Shortcode 使用指南 | 樊尘刹记</title>
+<link rel="icon" href="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png">
+
+
+
+  
+    <meta name="theme-color" content="#425aef">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#425aef">
+  
+  
+    <link rel="bookmark" href="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png">
+  
+
+
+<link rel="canonical" href="http://localhost:1313/r/shortcode-showcase.html">
+
+<meta property="og:title" content="Solitude Hugo Shortcode 使用指南">
+<meta property="og:description" content="从基本写法、参数说明到实际效果，系统了解 Solitude Hugo 内置 shortcode。">
+<meta property="og:url" content="http://localhost:1313/r/shortcode-showcase.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="http://localhost:1313/img/demo/cover-shortcodes-v2.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css">
+
+
+
+
+
+  
+    
+      <link rel="stylesheet" href="/css/solitude.css">
+    
+  
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+<script>window.Solitude=window.Solitude||{};window.globalFn=window.globalFn||{};</script>
+<template id="site-config">{"algolia":{"apikey":"","appid":"","hits":{"per_page":6},"indexname":""},"artalk":{"option":{},"server":"","site":""},"aside":{"home":{"nosticky":"about","sticky":"newest_comment,allInfo"},"my_card":{"author":{"emoji":"😊","img":"https://files.seeusercontent.com/2026/03/11/Guv4/avatar.avif","sticker":null},"content":"这里集中展示页面能力、配置方式与真实使用示例。","description":"学习、记录、分享","information":[{"icon":"fab fa-github","name":"GitHub","url":"https://github.com/richbridge"}],"state":{"afternoon":"Good afternoon","goodnight":"Good night","morning":"Good morning","night":"Good evening","noon":"Good noon"},"witty_words":["让内容自然成为主角","从一个配置开始","保持克制与表达"]},"page":{"nosticky":"about","sticky":"newestPost,newest_comment,allInfo"},"position":1,"post":{"nosticky":"about","sticky":"newestPost,newest_comment,allInfo"},"siteinfo":{"postcount":true,"runtime":"2020-01-01 00:00:00","runtimeenable":true,"updatetime":true,"wordcount":true},"state":{"afternoon":"Good afternoon","goodnight":"Good night","morning":"Good morning","night":"Good evening","noon":"Good noon"},"tags":{"enable":true,"highlight_list":[],"limit":20},"toc":{"page":false,"post":true,"vague":true},"witty_comment":{"back":"欢迎回来，","prefix":"好久不见，"},"witty_words":["让内容自然成为主角","从一个配置开始","保持克制与表达"]},"brevity":{"enable":true,"home_mini":false,"music":false,"page":"/brevity/","strip":30,"style":1},"capsule":{"enable":true,"id":"8407304077","server":"netease","type":"playlist","volume":0.8},"cdn":{"abcjs":"https://cdn.jsdelivr.net/npm/abcjs@6.6.4/dist/abcjs-basic-min.js","algoliasearch":"https://cdn.jsdelivr.net/npm/algoliasearch@5.46.3/dist/lite/builds/browser.umd.js","aplayer_css":"https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css","aplayer_js":"https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js","artalk":"https://cdn.jsdelivr.net/npm/artalk@2.9.1/dist/Artalk.js","artalk_css":"https://cdn.jsdelivr.net/npm/artalk@2.9.1/dist/Artalk.css","blueimp_md5":"https://cdn.jsdelivr.net/npm/blueimp-md5@2.19.0/js/md5.min.js","chart":"https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js","colorthief":"https://cdn.jsdelivr.net/npm/colorthief@3.4.0/dist/umd/color-thief.global.min.js","docsearch_css":"https://cdn.jsdelivr.net/npm/@docsearch/css@4.5.0/dist/style.css","docsearch_js":"https://cdn.jsdelivr.net/npm/@docsearch/js@4.5.0/dist/umd/index.js","fancyapps_css":"https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.css","fancyapps_js":"https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.js","fontawesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css","instantsearch":"https://cdn.jsdelivr.net/npm/instantsearch.js@4.84.0/dist/instantsearch.production.min.js","instantsearch_css":"https://cdn.jsdelivr.net/npm/instantsearch.css@8.9.0/themes/satellite-min.css","katex_copytex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/contrib/copy-tex.min.js","katex_css":"https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css","lazyload":"https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js","mermaid":"https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js","meting_js":"https://cdn.jsdelivr.net/npm/meting@2.0.2/dist/Meting.min.js","pjax":"https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js","shiki":"https://esm.sh/shiki@4.4.3","snackbar":"https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js","twikoo":"https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js","typeit":"https://cdn.jsdelivr.net/npm/typeit@8.8.7/dist/index.umd.min.js","valine":"https://cdn.jsdelivr.net/npm/valine@1.5.3/dist/Valine.min.js","waline":"https://cdn.jsdelivr.net/npm/@waline/client@3.6.0/dist/waline.umd.js","waline_css":"https://cdn.jsdelivr.net/npm/@waline/client@3.6.0/dist/waline.css"},"chart":true,"comment":{"avatar":"https://weavatar.com","commentbarrage":true,"count":true,"hot_tip":{"count":3,"enable":false},"lazyload":false,"newest_comment":{"enable":true,"limit":5,"storage":0.5},"pv":true,"sidebar":true,"use":"giscus"},"comment_runtime":{"barrage_script":"/js/third_party/barrage.min.js","default_avatar":"/img/default_avatar.avif","envelope_script":"/js/third_party/envelope.min.js","routes":{"/equipment/":"我的装备","/message/":"反馈与交流","/r/20260818.html":"从 Hexo 迁移到 Hugo：URL 与 Front Matter","/r/feature-pages.html":"用数据文件构建特色页面","/r/getting-started.html":"开始使用 Solitude Hugo","/r/homepage-and-aside.html":"配置首页推荐与侧栏组合","/r/shortcode-showcase.html":"Solitude Hugo Shortcode 使用指南"}},"console":{"card":{"archive":"month","tags":true},"enable":true,"recentcomment":{"enable":true,"storage":0.2}},"copy":{"copyright":{"enable":false,"limit":50},"enable":true},"covercolor":{"api":"https://api.qjqq.cn/api/Imgcolor?img=","enable":true,"mode":"local","time":43200000},"display_mode":{"type":"auto"},"envelope":{"enable":true,"hover":true,"line":6,"loop":true,"page":"/message/","speed":20},"errorpage":{"img":"/img/404.avif","recommendlist":true,"text":"=awa= Page Not Found"},"expire":{"enable":false,"position":"top","text_next":"天前，部分内容可能已经失效。","text_prev":"本文最后更新于","time":30},"extends":{"body":[],"head":[]},"feature_modules":{"covercolor":"local","friend_links":true,"keyboard":true,"music":true,"right_menu":true,"search":"local","translate":false},"font":{"code_font_family":"ui-monospace, SFMono-Regular, Menlo, monospace","code_font_size":"16px","font_family":"system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif","font_size":"16px"},"footer":{"beian":[],"group":{"关于":[{"name":"友链","url":"/links/"},{"name":"关于主题","url":"/about/"}],"探索":[{"name":"文章","url":"/archives/"},{"name":"分类","url":"/categories/"},{"name":"标签","url":"/tags/"}],"项目":[{"name":"官方文档","url":"https://fanrich.eu.org"},{"name":"GitHub","url":"https://github.com/richbridge"}]},"information":{"author":"https://files.seeusercontent.com/2026/04/08/jo2D/logo.png","left":[{"icon":"fab fa-github","name":"GitHub","url":"https://github.com/richbridge"}],"right":[{"icon":"fas fa-rss","name":"订阅","url":"/index.xml"}]},"links":[{"name":"订阅","url":"/index.xml"}],"randomlink":false},"friend_links":{"async":false,"default_avatar":"/img/default_avatar.avif","default_sort":"默认排序","error":"友链加载失败，请稍后重试。","loading":"正在加载友链…","more":"更多","more_url":"/links/","path":"/links.json","placeholder":"","random":"随机访问一个友链","random_sort":"随机排序","retry":"重新加载","scroll_left":"向左滚动","scroll_right":"向右滚动","sort_label":"切换排序方式","to":"前往","total":7},"giscus":{"category_id":"","mapping":"pathname","option":{},"repo":"","repo_id":"","theme":{"dark":"dark","light":"light"}},"highlight":{"copy":true,"enable":true,"line_numbers":true,"max_height":360,"themes":{"dark":"github-dark","light":"github-light"}},"hometop":{"banner":{"desc":"Hugo 主题演示、配置指南与前端实践","icon":{},"title":"用 Solitude\u003cbr\u003e记录与创造"},"enable":true,"group":{},"recommendlist":[{"color":"#3b82f6","cover":"/img/demo/cover-getting-started-v2.webp","label":"迁移指南","title":"开始使用 Solitude Hugo","url":"/p/getting-started.html"},{"color":"#16a34a","cover":"/img/demo/cover-pagination-v2.webp","label":"配置指南","title":"配置首页推荐与侧栏组合","url":"/p/homepage-and-aside.html"}]},"index_post_list":{"column":2,"cover":"both","direction":"column"},"katex":{"copytex":true,"enable":true,"per_page":true},"keyboard":{"enable":true,"list":[{"action":"toggleKeyboard","key":"K","modifier":"shift"},{"action":"showConsole","key":"A","modifier":"shift"},{"action":"musicToggle","key":"M","modifier":"shift"},{"action":"toggleTheme","key":"D","modifier":"shift"},{"action":"openSearch","key":"F","modifier":"mod"},{"action":"randomPost","key":"R","modifier":"shift"},{"key":"H","modifier":"shift","name":"返回首页","url":"./"},{"key":"L","modifier":"shift","name":"友链页面","url":"links/"}]},"lang":{"backtop":"返回顶部","barrage":{"title":"评论"},"comments":{"anonymous":"匿名用户","code":"代码","emoji":"表情","empty":"暂无评论","error":"评论加载失败，请稍后重试。","image":"图片","link":"链接","loading":"正在加载评论…","moreParticipants":"还有 ${count} 位参与者","participants":"评论参与者：${names}"},"copy":{"error":"复制失败","success":"复制成功"},"day":" 天","f12":"开发者模式已开启","search":{"count":"共 ${count} 条结果","empty":"找不到你查询的内容：${query}","hit":"找到 ${hits} 条结果，用时 ${time} 毫秒","loading":"搜索中…","placeholder":"输入关键词快速查找"},"theme":{"dark":"已切换至深色模式","light":"已切换至浅色模式"},"time":{"day":"天前","hour":"小时前","just":"刚刚","min":"分钟前","month":"个月前"},"totalk":"无需删除空行，直接输入评论即可"},"lazyload":{"enable":true,"error":"/img/error_load.avif","errorimg":"/img/error_load.avif","field":"site","placeholder":""},"lightbox":"fancybox","loading":{"fullpage":false,"pace":true},"localsearch":{"path":"/search.xml","preload":true},"memorial":{"date":[],"enable":false},"mermaid":true,"meting_api":"https://api.injahow.cn/meting/?server=:server\u0026type=:type\u0026id=:id\u0026r=:r","music":{"enable":true,"id":"8407304077","mutex":true,"order":"list","server":"netease","type":"playlist","volume":0.8},"nav":{"group":{"项目":[{"icon":"https://files.seeusercontent.com/2026/04/08/jo2D/logo.png","name":"安知鱼","url":"https://richfan.eu.org"},{"icon":"https://files.seeusercontent.com/2026/04/08/jo2D/logo.png","name":"题库","url":"https://richfan.site"},{"icon":"https://files.seeusercontent.com/2026/04/08/jo2D/logo.png","name":"数智","url":"https://2629252.xyz"}]},"right":{"custom":[],"random":true}},"page":{"archives":0,"categories":true,"default":{"cover":["/img/default.avif"]},"error":true,"links":{"async_threshold":200},"tags":true},"post":{"award":{"enable":true,"list":[{"name":"公众号","qrcode":"https://files.seeusercontent.com/2026/03/11/Mkm7/qr-wx-mp_s.webp"}]},"covercolor":{"api":"https://api.qjqq.cn/api/Imgcolor?img=","enable":true,"mode":"local","time":43200000},"default":{"copyright":{"author":"https://files.seeusercontent.com/2026/04/08/jo2D/logo.png","author_background":"/img/demo/cover-shortcodes-v2.webp","enable":true,"license":"CC BY-NC-SA 4.0","licenurl":"https://creativecommons.org/licenses/by-nc-sa/4.0/"},"cover":["/img/default.avif"],"locate":"China"},"meta":{"comment":true,"date":true,"locate":true,"pv":true,"readtime":true,"updated":true,"wordcount":true},"rss":"/index.xml","share":{"enable":false,"list":[]}},"pwa":{"apple_touch_icon":"/img/pwa/favicon.png","bookmark_icon":"/img/pwa/favicon.png","enable":false,"favicon_16_16":"/img/pwa/favicon_16.png","favicon_32_32":"/img/pwa/favicon_32.png","manifest":"/manifest.json","mask_icon":"/img/pwa/favicon.png","theme_color":"#425aef"},"random_posts":["/r/getting-started.html","/r/homepage-and-aside.html","/r/feature-pages.html","/r/shortcode-showcase.html","/r/20260818.html"],"randomlink":false,"recent_comments":{"cache":0.2,"enable":true,"limit":50,"page":"/recentcomments/"},"related_post":{"date_type":"created","enable":true,"limit":3},"right_menu":{"author":"Author: ","barrage":{"close":"关闭热评","open":"显示热评"},"commentbarrage":true,"ctrlOriginalMenu":false,"custom_list":[],"enable":true,"exclude":["music"],"img_error":"此图片无法复制与下载","info":"","limit":50,"link":"Link: ","mode":{"dark":"深色模式","light":"浅色模式"},"music":{"back":"切换到上一首","copyMusicName":"复制歌名","forward":"切换到下一首","start":"播放音乐","stop":"暂停音乐"},"source":"Source: Solitude","translate":false},"rightside":{"enable":true,"hide":{"aside":true,"enable":true,"mode":true,"translate":true}},"root":"/","runtime":"2020-01-01 00:00:00","search":{"algolia":{"apikey":"","appid":"","hits":{"per_page":6},"indexname":""},"docsearch":{"apikey":"","appid":"","indexname":"","option":{},"placeholder":""},"enable":true,"local":{"cdn":"/search.xml","preload":true},"tags":[],"type":"local"},"site":{"icon":"https://files.seeusercontent.com/2026/04/08/jo2D/logo.png","name":{"class":"text","custom":"樊尘刹记"}},"theme_color":{"dark":"#ffc848","light":"#425aef","nav_hover_text":{"dark":"#1b1c20","light":"#ffffff"}},"translate":{"defaultencoding":2,"enable":false,"translatedelay":0},"twikoo":{"accesstoken":"","envid":"","option":{},"region":"","style":true},"typeit":true,"valine":{"appid":"lUYWcy5GblLUZOCvcSdDiLP9-gzGzoHsz","appkey":"nKcAGPsR1ydwQjEFZcMFNGJG","avatar":"https://weavatar.com/avatar/","option":{},"serverurls":"https://luywcy5g.lc-cn-n1-shared.com","style":true,"visitor":true},"verify_site":[],"waline":{"option":{},"pageview":false,"serverurl":""}}</template>
+
+
+<template id="config-diff">{"color":false,"comment":true,"is_home":false,"is_page":false,"is_post":true,"page":"post","toc":true}</template>
+
+
+
+
+  </head>
+  
+  
+  <body id="body" data-type="post" data-search="local" data-aside-position="1" data-index-layout="column">
+    
+<div id="console"><div class="console-content"><div class="console-card-group" data-solitude-action="onConsoleCardGroupClick" data-solitude-event="true">
+  <div class="console-card-group-left"><div class="console-card" id="card-newest-comments" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">最近评论</div><div class="author-content-item-title">评论<a class="recent-comment-more" href="/recentcomments/" title="更多" aria-label="更多"><i class="solitude fas fa-circle-chevron-right"></i></a></div></div><div class="console_recentcomments" data-comment-provider="giscus"><div class="comment-loading">正在加载评论…</div></div></div></div>
+  <div class="console-card-group-right"><div class="console-card tags" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">标签</div><div class="author-content-item-title">探索</div></div><div class="card-tag-cloud"><a href="/tags/hugo/">Hugo<sup>5</sup></a><a href="/tags/hexo/">Hexo<sup>1</sup></a><a href="/tags/markdown/">Markdown<sup>1</sup></a><a href="/tags/shortcode/">Shortcode<sup>1</sup></a><a href="/tags/solitude/">Solitude<sup>1</sup></a><a href="/tags/url/">URL<sup>1</sup></a><a href="/tags/%E4%BE%A7%E6%A0%8F/">侧栏<sup>1</sup></a><a href="/tags/%E6%95%B0%E6%8D%AE%E6%96%87%E4%BB%B6/">数据文件<sup>1</sup></a><a href="/tags/%E7%89%B9%E8%89%B2%E9%A1%B5%E9%9D%A2/">特色页面<sup>1</sup></a><a href="/tags/%E9%A6%96%E9%A1%B5/">首页<sup>1</sup></a></div></div><div class="console-card history" data-solitude-action="hideConsole"><ul class="card-archive-list"><li class="item"><a href="/archives/"><span class="date">2026-08</span><div class="count-group"><span class="count">5</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/"><span class="date">全部文章</span><div class="count-group"><span class="count">5</span><span class="unit">篇</span></div></a></li></ul></div></div>
+</div><div class="button-group"><div class="console-btn-item"><span class="darkmode_switchbutton" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i></span></div><div class="console-btn-item" id="consoleHideAside"><span class="asideSwitch" data-solitude-action="switchHideAside"><i class="solitude fas fa-arrows-left-right-to-line"></i></span></div><div class="console-btn-item" id="consoleKeyboard"><button class="keyboardSwitch" type="button" data-solitude-action="switchKeyboard" aria-label="切换快捷键功能" aria-pressed="false" title="切换快捷键功能" heotip="切换快捷键功能"><i class="solitude fas fa-keyboard" aria-hidden="true"></i></button></div><div class="console-btn-item" id="consoleMusic"><span class="music-switch" data-solitude-action="musicToggle"><i class="solitude fas fa-compact-disc"></i></span></div><div class="console-btn-item on" id="consoleCommentBarrage" data-solitude-action="switchCommentBarrage"><span class="commentBarrage"><i class="solitude fas fa-comment"></i></span></div></div></div><div class="console-mask" data-solitude-action="hideConsole"></div></div>
+
+
+    
+
+  
+  <aside id="keyboard-tips" aria-hidden="true" aria-labelledby="keyboard-title">
+    <div class="keyboardTitle" id="keyboard-title">博客快捷键</div>
+    <div class="keyboardList" role="list">
+      
+        
+        
+        
+        
+        
+        
+        <div class="keyboardItem" role="listitem" data-shortcut-index="0" data-shortcut-action="toggleKeyboard" data-shortcut-custom-label="false">
+          <div class="keyGroup" aria-label="Shift + K">
+            <kbd class="key">Shift</kbd>
+            <kbd class="key">K</kbd>
+          </div>
+          <div class="keyContent"><span class="content">关闭快捷键功能</span></div>
+        </div>
+      
+        
+        
+        
+        
+        
+        
+        <div class="keyboardItem" role="listitem" data-shortcut-index="1" data-shortcut-action="showConsole" data-shortcut-custom-label="false">
+          <div class="keyGroup" aria-label="Shift + A">
+            <kbd class="key">Shift</kbd>
+            <kbd class="key">A</kbd>
+          </div>
+          <div class="keyContent"><span class="content">打开中控台</span></div>
+        </div>
+      
+        
+        
+        
+        
+        
+        
+        <div class="keyboardItem" role="listitem" data-shortcut-index="2" data-shortcut-action="musicToggle" data-shortcut-custom-label="false">
+          <div class="keyGroup" aria-label="Shift + M">
+            <kbd class="key">Shift</kbd>
+            <kbd class="key">M</kbd>
+          </div>
+          <div class="keyContent"><span class="content">播放/暂停音乐</span></div>
+        </div>
+      
+        
+        
+        
+        
+        
+        
+        <div class="keyboardItem" role="listitem" data-shortcut-index="3" data-shortcut-action="toggleTheme" data-shortcut-custom-label="false" data-theme-light-label="浅色模式" data-theme-dark-label="深色模式">
+          <div class="keyGroup" aria-label="Shift + D">
+            <kbd class="key">Shift</kbd>
+            <kbd class="key">D</kbd>
+          </div>
+          <div class="keyContent"><span class="content">深色模式</span></div>
+        </div>
+      
+        
+        
+        
+        
+        
+        
+        <div class="keyboardItem" role="listitem" data-shortcut-index="4" data-shortcut-action="openSearch" data-shortcut-custom-label="false">
+          <div class="keyGroup" aria-label="⌘/Ctrl + F">
+            <kbd class="key">⌘/Ctrl</kbd>
+            <kbd class="key">F</kbd>
+          </div>
+          <div class="keyContent"><span class="content">站内搜索</span></div>
+        </div>
+      
+        
+        
+        
+        
+        
+        
+        <div class="keyboardItem" role="listitem" data-shortcut-index="5" data-shortcut-action="randomPost" data-shortcut-custom-label="false">
+          <div class="keyGroup" aria-label="Shift + R">
+            <kbd class="key">Shift</kbd>
+            <kbd class="key">R</kbd>
+          </div>
+          <div class="keyContent"><span class="content">随机访问</span></div>
+        </div>
+      
+        
+        
+        
+        
+        
+        
+        <div class="keyboardItem" role="listitem" data-shortcut-index="6" data-shortcut-action="" data-shortcut-custom-label="true">
+          <div class="keyGroup" aria-label="Shift + H">
+            <kbd class="key">Shift</kbd>
+            <kbd class="key">H</kbd>
+          </div>
+          <div class="keyContent"><span class="content">返回首页</span></div>
+        </div>
+      
+        
+        
+        
+        
+        
+        
+        <div class="keyboardItem" role="listitem" data-shortcut-index="7" data-shortcut-action="" data-shortcut-custom-label="true">
+          <div class="keyGroup" aria-label="Shift + L">
+            <kbd class="key">Shift</kbd>
+            <kbd class="key">L</kbd>
+          </div>
+          <div class="keyContent"><span class="content">友链页面</span></div>
+        </div>
+      
+    </div>
+  </aside>
+
+
+    
+<div id="sidebar" style="zoom:1">
+  <div id="menu-mask" style="display:none"></div>
+  <div id="sidebar-menus">
+    <div class="site-data">
+      
+        <div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">归档</div><div class="length-num">5</div></a></div></div>
+      
+        <div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div></div>
+      
+        <div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">10</div></a></div></div>
+      
+      
+    </div>
+    <span class="sidebar-menu-item-title">功能</span>
+    <div class="sidebar-menu-item"><span class="darkmode_switchbutton menu-child" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i><span>显示模式</span></span></div>
+    
+  <div class="menus_items">
+    
+      <div class="menus_item">
+        <a class="site-page" href="javascript:void(0);">
+          <span>文库</span>
+        </a>
+        
+          <ul class="menus_item_child">
+            <li><a class="site-page child" href="/archives/"><i class="solitude fas fa-folder-closed"></i><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/"><i class="solitude fas fa-clone"></i><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="solitude fas fa-tags"></i><span>全部标签</span></a></li>
+          </ul>
+        
+      </div>
+    
+      <div class="menus_item">
+        <a class="site-page" href="javascript:void(0);">
+          <span>友链</span>
+        </a>
+        
+          <ul class="menus_item_child">
+            <li><a class="site-page child" href="/links/"><i class="solitude fas fa-link"></i><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true"><i class="solitude fas fa-gift"></i><span>宝藏博主</span></a></li>
+          </ul>
+        
+      </div>
+    
+      <div class="menus_item">
+        <a class="site-page" href="javascript:void(0);">
+          <span>项目</span>
+        </a>
+        
+          <ul class="menus_item_child">
+            <li><a class="site-page child" href="/equipment/"><i class="solitude fas fa-cogs"></i><span>我的装备</span></a></li><li><a class="site-page child" href="/about/"><i class="solitude fas fa-user"></i><span>关于</span></a></li>
+          </ul>
+        
+      </div>
+    
+  </div>
+
+
+    <span class="sidebar-menu-item-title">标签</span>
+    <div class="card-tags">
+<div class="card-tag-cloud"><a href="/tags/hugo/">Hugo<sup>5</sup></a><a href="/tags/hexo/">Hexo<sup>1</sup></a><a href="/tags/markdown/">Markdown<sup>1</sup></a><a href="/tags/shortcode/">Shortcode<sup>1</sup></a><a href="/tags/solitude/">Solitude<sup>1</sup></a><a href="/tags/url/">URL<sup>1</sup></a><a href="/tags/%E4%BE%A7%E6%A0%8F/">侧栏<sup>1</sup></a><a href="/tags/%E6%95%B0%E6%8D%AE%E6%96%87%E4%BB%B6/">数据文件<sup>1</sup></a><a href="/tags/%E7%89%B9%E8%89%B2%E9%A1%B5%E9%9D%A2/">特色页面<sup>1</sup></a><a href="/tags/%E9%A6%96%E9%A1%B5/">首页<sup>1</sup></a></div>
+</div>
+    <span class="sidebar-menu-item-title">站点信息</span>
+    
+<div class="webinfo"><div class="webinfo-item"><div class="item-name">文章</div><div class="item-count">5</div></div><div class="webinfo-item"><div class="item-name">运行时间</div><div class="item-count runtimeshow"></div></div><div class="webinfo-item"><div class="item-name">最后更新</div><time class="item-count" datetime="2026-12-03">2026-12-03</time></div><div class="webinfo-item"><div class="item-name">总字数</div><div class="item-count">1362</div></div></div>
+
+  </div>
+</div>
+
+    <div class="needEndHide" id="rightside"><div class="rs_hide"><button class="mode" type="button" data-solitude-action="toggleTheme" aria-label="昼夜切换"><i class="fas fa-circle-half-stroke"></i></button><button class="aside pc" type="button" data-solitude-action="switchHideAside" aria-label="侧边栏显示"><i class="fas fa-arrows-left-right-to-line"></i></button></div><div class="rs_show"><button class="config" type="button" data-solitude-action="toggleTargetClass" data-solitude-target=".rs_hide" aria-label="设置"><i class="fas fa-gear"></i></button><button class="mobile toc" type="button" data-solitude-action="toggleTargetClass" data-solitude-target="#card-toc" data-solitude-class="open" aria-label="目录"><i class="fas fa-list"></i></button><button class="comment" type="button" data-solitude-action="scrollTo" data-solitude-target="post-comment" aria-label="评论"><i class="fas fa-comment"></i></button></div></div>
+
+    
+
+
+
+
+
+  
+  
+
+
+
+  <nav id="rightMenu" aria-label="右键菜单">
+    <div class="rightMenu-group rightMenu-small">
+      <button class="rightMenu-item" id="menu-backward" type="button" aria-label="后退" title="后退"><i class="solitude fas fa-arrow-left" aria-hidden="true"></i></button>
+      <button class="rightMenu-item" id="menu-forward" type="button" aria-label="前进" title="前进"><i class="solitude fas fa-arrow-right" aria-hidden="true"></i></button>
+      <button class="rightMenu-item" id="menu-refresh" type="button" aria-label="刷新" title="刷新"><i class="solitude fas fa-arrows-rotate" aria-hidden="true"></i></button>
+      <button class="rightMenu-item" id="menu-top" type="button" aria-label="返回顶部" title="返回顶部"><i class="solitude fas fa-arrow-up" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="rightMenu-group rightMenu-line rightMenuPlugin">
+      <button class="rightMenu-item" id="menu-copytext" type="button" title="复制选中文字" heotip="复制选中文字"><i class="solitude fas fa-clone" aria-hidden="true"></i><span>复制选中文字</span></button>
+      <button class="rightMenu-item" id="menu-pastetext" type="button" title="粘贴文字" heotip="粘贴文字"><i class="solitude fas fa-clipboard" aria-hidden="true"></i><span>粘贴文字</span></button>
+      <button class="rightMenu-item" id="menu-commenttext" type="button" title="引用到评论" heotip="引用到评论"><i class="solitude fas fa-comment-medical" aria-hidden="true"></i><span>引用到评论</span></button>
+      <button class="rightMenu-item" id="menu-newwindow" type="button" title="在新窗口打开" heotip="在新窗口打开"><i class="solitude far fa-window-maximize" aria-hidden="true"></i><span>在新窗口打开</span></button>
+      <button class="rightMenu-item" id="menu-copylink" type="button" title="复制链接地址" heotip="复制链接地址"><i class="solitude fas fa-link" aria-hidden="true"></i><span>复制链接地址</span></button>
+      <button class="rightMenu-item" id="menu-copyimg" type="button" title="复制此图片" heotip="复制此图片"><i class="solitude fas fa-clone" aria-hidden="true"></i><span>复制此图片</span></button>
+      <button class="rightMenu-item" id="menu-downloadimg" type="button" title="下载此图片" heotip="下载此图片"><i class="solitude fas fa-cloud-arrow-down" aria-hidden="true"></i><span>下载此图片</span></button>
+      <button class="rightMenu-item" id="menu-search" type="button" title="站内搜索" heotip="站内搜索"><i class="solitude fas fa-magnifying-glass" aria-hidden="true"></i><span>站内搜索</span></button>
+      
+        <button class="rightMenu-item" id="menu-music-toggle" type="button" title="播放音乐" heotip="播放音乐"><i class="solitude fas fa-play" aria-hidden="true"></i><span>播放音乐</span></button>
+        <button class="rightMenu-item" id="menu-music-back" type="button" title="切换到上一首" heotip="切换到上一首"><i class="solitude fas fa-backward" aria-hidden="true"></i><span>切换到上一首</span></button>
+        <button class="rightMenu-item" id="menu-music-forward" type="button" title="切换到下一首" heotip="切换到下一首"><i class="solitude fas fa-forward" aria-hidden="true"></i><span>切换到下一首</span></button>
+        <button class="rightMenu-item" id="menu-music-copyMusicName" type="button" title="复制歌名" heotip="复制歌名"><i class="solitude fas fa-clone" aria-hidden="true"></i><span>复制歌名</span></button>
+      
+    </div>
+
+    
+
+    <div class="rightMenu-group rightMenu-line rightMenuOther">
+      <button class="rightMenu-item" id="menu-commentBarrage" type="button" data-solitude-action="switchCommentBarrage" title="关闭热评" heotip="关闭热评"><i class="solitude fas fa-comment" aria-hidden="true"></i><span class="menu-commentBarrage-text">关闭热评</span></button>
+      <button class="rightMenu-item" id="menu-darkmode" type="button" data-solitude-action="switchDarkMode"><i class="solitude fas fa-circle-half-stroke" aria-hidden="true"></i><span class="menu-darkmode-text">深色模式</span></button>
+      
+    </div>
+  </nav>
+  <div id="rightmenu-mask"></div>
+
+
+    <div id="body-wrap" class="post">
+      
+
+
+
+<header id="page-header" class="post-bg">
+  <nav id="nav" class="show" data-solitude-action="onNavBlankClickCloseConsole" data-solitude-event="true">
+    <div id="nav-group">
+      <div id="blog_name">
+        
+          <div class="back-home-button" tabindex="-1">
+            <svg class="back-home-button-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.75 2.5C9.09721 2.5 11 4.40279 11 6.75V11H6.75C4.40279 11 2.5 9.09721 2.5 6.75C2.5 4.40279 4.40279 2.5 6.75 2.5ZM6.75 13H11V17.25C11 19.5972 9.09721 21.5 6.75 21.5C4.40279 21.5 2.5 19.5972 2.5 17.25C2.5 14.9028 4.40279 13 6.75 13ZM17.25 2.5C19.5972 2.5 21.5 4.40279 21.5 6.75C21.5 9.09721 19.5972 11 17.25 11H13V6.75C13 4.40279 14.9028 2.5 17.25 2.5ZM13 13H17.25C19.5972 13 21.5 14.9028 21.5 17.25C21.5 19.5972 19.5972 21.5 17.25 21.5C14.9028 21.5 13 19.5972 13 17.25V13Z"/></svg>
+            <div class="back-menu-list-groups">
+              <div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" href="https://richfan.eu.org"><img class="nolazyload back-menu-item-icon" src="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png" alt=""><span class="back-menu-item-text">安知鱼</span></a><a class="back-menu-item" href="https://richfan.site"><img class="nolazyload back-menu-item-icon" src="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png" alt=""><span class="back-menu-item-text">题库</span></a><a class="back-menu-item" href="https://2629252.xyz"><img class="nolazyload back-menu-item-icon" src="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png" alt=""><span class="back-menu-item-text">数智</span></a></div></div>
+            </div>
+          </div>
+        
+        <a id="site-name" href="/" title="返回首页" heotip="返回首页">
+          <span class="title">樊尘刹记</span>
+          <i class="solitude fas fa-home"></i>
+        </a>
+      </div>
+      <div id="page-name-mask"><div id="page-name"><a id="page-name-text" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部">Solitude Hugo Shortcode 使用指南</a></div></div>
+      <div id="menus">
+  <div class="menus_items">
+    
+      <div class="menus_item">
+        <a class="site-page" href="javascript:void(0);">
+          <span>文库</span>
+        </a>
+        
+          <ul class="menus_item_child">
+            <li><a class="site-page child" href="/archives/"><i class="solitude fas fa-folder-closed"></i><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/"><i class="solitude fas fa-clone"></i><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="solitude fas fa-tags"></i><span>全部标签</span></a></li>
+          </ul>
+        
+      </div>
+    
+      <div class="menus_item">
+        <a class="site-page" href="javascript:void(0);">
+          <span>友链</span>
+        </a>
+        
+          <ul class="menus_item_child">
+            <li><a class="site-page child" href="/links/"><i class="solitude fas fa-link"></i><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true"><i class="solitude fas fa-gift"></i><span>宝藏博主</span></a></li>
+          </ul>
+        
+      </div>
+    
+      <div class="menus_item">
+        <a class="site-page" href="javascript:void(0);">
+          <span>项目</span>
+        </a>
+        
+          <ul class="menus_item_child">
+            <li><a class="site-page child" href="/equipment/"><i class="solitude fas fa-cogs"></i><span>我的装备</span></a></li><li><a class="site-page child" href="/about/"><i class="solitude fas fa-user"></i><span>关于</span></a></li>
+          </ul>
+        
+      </div>
+    
+  </div>
+
+</div>
+      <div id="nav-left"></div>
+      <div id="nav-right">
+        
+        <div class="nav-button" id="randomPost_button"><a class="site-page" href="javascript:void(0);" data-solitude-action="randomPost" data-solitude-prevent="true" aria-label="随机文章" title="随机文章" heotip="随机文章"><i class="solitude fas fa-dice-d6"></i></a></div>
+        <div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" aria-label="搜索" title="搜索" heotip="搜索"><i class="solitude fas fa-magnifying-glass"></i></a></div>
+        <div class="nav-button" id="nav-console"><a class="console_switchbutton" href="javascript:void(0);" data-solitude-action="toggleConsole" data-solitude-prevent="true" aria-label="中控台" title="中控台" heotip="中控台"><label><i class="left"></i><i class="center"></i><i class="right"></i></label></a></div>
+        <div class="nav-button" id="nav-totop" data-solitude-action="toTop" aria-label="返回顶部" title="返回顶部" heotip="返回顶部"><a class="totopbtn"><i class="solitude fas fa-arrow-up"></i><span id="percent">0</span></a></div>
+        <div id="toggle-menu"><a class="site-page" aria-label="菜单"><i class="solitude fas fa-bars"></i></a></div>
+      </div>
+    </div>
+  </nav>
+  <div class="post-cover-aside"><a class="post-cover-aside-link fancybox" href="/img/demo/cover-shortcodes-v2.webp"><img id="post-cover" class="post-cover-aside-img nolazyload" src="/img/demo/cover-shortcodes-v2.webp" alt="Solitude Hugo Shortcode 使用指南"></a></div>
+<div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="文章版权">原创</a><span class="post-meta-categories"><a class="post-meta-categories" href="/categories/%E5%86%85%E5%AE%B9%E7%BB%84%E4%BB%B6/">内容组件</a></span><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/shortcode/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>Shortcode</span></a><a class="post-meta__tags" href="/tags/markdown/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>Markdown</span></a><a class="post-meta__tags" href="/tags/hugo/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>Hugo</span></a></div></div></div></div><h1 class="post-title">Solitude Hugo Shortcode 使用指南</h1><div id="post-meta"><div class="meta-secondline"><span class="post-meta-wordcount"><i class="post-meta-icon solitude fas fa-file-word" title="字数"></i><span class="word-count">758</span></span><span class="post-meta-date" title="发布于 2026-08-22"><i class="post-meta-icon solitude fas fa-calendar-days"></i><time datetime="2026-08-22T10:00:00&#43;08:00">2026-08-22</time></span><span class="post-meta-date" title="更新于 2026-08-25"><i class="post-meta-icon solitude fas fa-arrows-rotate"></i><time datetime="2026-08-25T10:00:00&#43;08:00">2026-08-25</time></span><span class="post-meta-readtime"><i class="post-meta-icon solitude fas fa-clock" title="阅读时间"></i><span>4 分钟</span></span><span class="post-meta-position" title="位置 组件示例"><i class="post-meta-icon solitude fas fa-location-dot"></i><span>组件示例</span></span><span class="post-meta-commentcount" data-solitude-action="scrollTo" data-solitude-target="post-comment"><i class="solitude fas fa-comment"></i><a href="#post-comment"><span class="comment-count"><i class="solitude fas fa-spinner fa-spin"></i></span></a></span></div></div></div><div class="post-radius-bottom"></div>
+
+</header>
+
+      
+  
+  <main class="layout" id="content-inner">
+    <div id="post">
+      
+      <article class="post-content article-container"><p>Shortcode 是 Hugo 在 Markdown 之外提供的内容组件语法。Solitude 用它承载提示框、标签页、图库、图表等富内容；迁移旧文章时，也应把 Hexo 外挂标签改写为对应的 Hugo shortcode。</p>
+
+
+
+
+  
+
+<aside class="solitude-tag note info flat no-icon has-icon">
+  <span class="note-icon" aria-hidden="true"><i class="fas fa-circle-info"></i></span>
+  <div class="note-content">本文既是使用手册，也是可构建的效果页。每个组件都按 <strong>用途 → 写法 → 参数 → 效果</strong> 展开，代码可以直接复制到 Markdown 文件中。</div>
+</aside>
+
+<h2 id="开始之前">开始之前</h2>
+<p>Hugo shortcode 有两种边界符：<code>{{&lt; shortcode &gt;}}</code> 适合普通参数，<code>{{% shortcode %}}</code> 会先处理内部 Markdown。Solitude 的块级组件已经按各自用途处理正文，通常直接使用尖括号写法即可。</p>
+<table>
+	<thead>
+			<tr>
+					<th>内容类型</th>
+					<th>推荐组件</th>
+					<th>适合场景</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>行内强调</td>
+					<td><code>span</code>、<code>label</code>、<code>keyboard</code></td>
+					<td>一句话中的状态、术语或快捷键</td>
+			</tr>
+			<tr>
+					<td>块级提示</td>
+					<td><code>note</code>、<code>subnote</code>、<code>fold</code></td>
+					<td>说明、警告、补充资料</td>
+			</tr>
+			<tr>
+					<td>导航与引用</td>
+					<td><code>button</code>、<code>link</code>、<code>card</code></td>
+					<td>行动入口、站内外资源</td>
+			</tr>
+			<tr>
+					<td>结构化内容</td>
+					<td><code>tabs</code>、<code>timeline</code>、<code>gallery</code>、<code>series</code></td>
+					<td>分组、步骤、图片与文章集合</td>
+			</tr>
+			<tr>
+					<td>动态内容</td>
+					<td><code>mermaid</code>、<code>chartjs</code>、<code>typeit</code></td>
+					<td>流程、数据与动态文字</td>
+			</tr>
+	</tbody>
+</table>
+
+
+
+
+  
+
+<aside class="solitude-tag note warning simple no-icon has-icon">
+  <span class="note-icon" aria-hidden="true"><i class="fas fa-triangle-exclamation"></i></span>
+  <div class="note-content">Shortcode 名称和参数区分大小写。块级组件还要成对书写结束标签，否则 Hugo 会在构建阶段直接报错。</div>
+</aside>
+
+<h2 id="文本与状态">文本与状态</h2>
+<h3 id="彩色文本与标签">彩色文本与标签</h3>
+<p><code>p</code> 用于整段文字，<code>span</code> 用于行内文字，<code>label</code> 用于短小的状态标记。颜色参数可使用 <code>blue</code>、<code>green</code>、<code>orange</code>、<code>red</code>、<code>purple</code> 等主题色名称。</p>
+<p><strong>写法</strong></p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; p color=&#34;blue&#34; &gt;}}这是一段蓝色文字{{&lt; /p &gt;}}
+正文中的 {{&lt; span color=&#34;red&#34; &gt;}}重点文字{{&lt; /span &gt;}}
+{{&lt; label color=&#34;green&#34; &gt;}}已完成{{&lt; /label &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<p><strong>效果</strong></p>
+<p class="solitude-tag tag-text tag-paragraph blue">这是一段蓝色文字，用于在正文中形成较强的段落提示。</p>
+
+<p>正文中的 <span class="solitude-tag tag-text tag-span red">重点文字</span>
+ 可以和普通内容自然排列。</p>
+<p><mark class="solitude-tag hl-label tag-label green">已完成</mark>
+
+<mark class="solitude-tag hl-label tag-label blue">信息</mark>
+
+<mark class="solitude-tag hl-label tag-label orange">注意</mark>
+
+<mark class="solitude-tag hl-label tag-label purple">扩展</mark>
+</p>
+<h3 id="提示框">提示框</h3>
+<p><code>note</code> 是主要提示组件，<code>subnote</code> 适合在一个主题下继续补充次级信息。</p>
+<p><strong>写法</strong></p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; note type=&#34;info&#34; style=&#34;flat&#34; &gt;}}
+提示内容，支持 Markdown。
+{{&lt; /note &gt;}}
+
+{{&lt; subnote type=&#34;warning&#34; &gt;}}次级提示{{&lt; /subnote &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<table>
+	<thead>
+			<tr>
+					<th>参数</th>
+					<th>是否必填</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>type</code></td>
+					<td>否</td>
+					<td><code>info</code>、<code>success</code>、<code>warning</code>、<code>danger</code>、<code>primary</code> 或默认样式</td>
+			</tr>
+			<tr>
+					<td><code>style</code></td>
+					<td>否</td>
+					<td><code>flat</code>、<code>simple</code>、<code>modern</code>；默认使用 <code>flat</code></td>
+			</tr>
+			<tr>
+					<td>正文</td>
+					<td>是</td>
+					<td>支持 Markdown 的提示内容</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>效果</strong></p>
+<p>
+
+
+
+  
+
+<aside class="solitude-tag note info flat no-icon has-icon">
+  <span class="note-icon" aria-hidden="true"><i class="fas fa-circle-info"></i></span>
+  <div class="note-content">信息提示适合解释前置条件或补充背景。</div>
+</aside>
+
+
+
+
+
+  
+
+<aside class="solitude-tag note success modern no-icon has-icon">
+  <span class="note-icon" aria-hidden="true"><i class="fas fa-circle-check"></i></span>
+  <div class="note-content">构建与内容检查已经通过，可以继续发布流程。</div>
+</aside>
+
+
+
+
+
+  
+
+<aside class="solitude-tag note warning simple no-icon has-icon">
+  <span class="note-icon" aria-hidden="true"><i class="fas fa-triangle-exclamation"></i></span>
+  <div class="note-content">修改配置后请重新构建站点，避免继续使用旧的资源指纹。</div>
+</aside>
+
+
+
+
+
+  
+
+<aside class="solitude-tag note danger flat no-icon has-icon">
+  <span class="note-icon" aria-hidden="true"><i class="fas fa-circle-exclamation"></i></span>
+  <div class="note-content">危险提示应只用于确实需要读者立即注意的问题。</div>
+</aside>
+
+
+
+
+  
+
+<aside class="solitude-tag note subnote warning flat no-icon has-icon">
+  <span class="note-icon" aria-hidden="true"><i class="fas fa-triangle-exclamation"></i></span>
+  <div class="note-content">这是紧跟主要内容的次级提醒。</div>
+</aside>
+</p>
+<h3 id="选择快捷键与隐藏文字">选择、快捷键与隐藏文字</h3>
+<p>这组组件适合展示只读状态和行内补充信息。<code>checkbox</code> 与 <code>radio</code> 仅负责表达，不会提交表单。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; checkbox checked=true &gt;}}已完成事项{{&lt; /checkbox &gt;}}
+{{&lt; radio checked=false &gt;}}未选择事项{{&lt; /radio &gt;}}
+{{&lt; keyboard &gt;}}⌘ K{{&lt; /keyboard &gt;}}
+{{&lt; spoiler &gt;}}移入或聚焦后显示{{&lt; /spoiler &gt;}}
+{{&lt; bubble position=&#34;left&#34; &gt;}}气泡消息{{&lt; /bubble &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<p><div class="solitude-tag checkbox tag-choice "><input type="checkbox" aria-label="已完成事项" checked disabled><span class="tag-choice-content">已完成事项</span></div>
+
+<div class="solitude-tag checkbox tag-choice blue"><input type="checkbox" aria-label="尚未完成事项"  disabled><span class="tag-choice-content">尚未完成事项</span></div>
+
+<div class="solitude-tag checkbox tag-choice "><input type="radio" aria-label="已选择事项" checked disabled><span class="tag-choice-content">已选择事项</span></div>
+
+<div class="solitude-tag checkbox tag-choice plus"><input type="checkbox" aria-label="新增检查项" checked disabled><span class="tag-choice-content">新增检查项</span></div>
+</p>
+<p>按下 <kbd class="solitude-tag keyboard-tag tag-keyboard">⌘ K</kbd>
+ 打开搜索；答案是 <span class="solitude-tag spoiler tag-spoiler block-text" tabindex="0" aria-label="Hidden text">隐藏内容</span>
+。<span class="solitude-tag bubble tag-bubble"><span class="bubble-content" tabindex="0">气泡消息</span><span class="bubble-notation bg-blue">left</span></span>
+</p>
+<h2 id="链接按钮与媒体">链接、按钮与媒体</h2>
+<h3 id="按钮与链接卡片">按钮与链接卡片</h3>
+<p><code>button</code> 提供主题按钮，并通过 <code>option</code> 组合颜色、描边和整行样式；<code>link</code> 将链接呈现为带说明的资源卡片。站外链接会自动在新窗口打开并附带安全属性。</p>
+<p><strong>写法</strong></p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; button url=&#34;https://gohugo.io/&#34; text=&#34;Hugo 官网&#34; icon=&#34;fas fa-link&#34; &gt;}}
+{{&lt; button url=&#34;/&#34; text=&#34;描边按钮&#34; icon=&#34;fas fa-house&#34; option=&#34;blue outline&#34; &gt;}}
+{{&lt; link url=&#34;/&#34; title=&#34;站内链接&#34; desc=&#34;返回示例站首页&#34; &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<table>
+	<thead>
+			<tr>
+					<th>参数</th>
+					<th>适用组件</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>url</code></td>
+					<td>全部</td>
+					<td>目标地址</td>
+			</tr>
+			<tr>
+					<td><code>text</code></td>
+					<td><code>button</code></td>
+					<td>按钮文字</td>
+			</tr>
+			<tr>
+					<td><code>icon</code></td>
+					<td><code>button</code></td>
+					<td>图标类名</td>
+			</tr>
+			<tr>
+					<td><code>option</code></td>
+					<td><code>button</code></td>
+					<td>可组合 <code>outline</code>、颜色、<code>block</code> 等样式</td>
+			</tr>
+			<tr>
+					<td><code>title</code> / <code>desc</code></td>
+					<td><code>link</code></td>
+					<td>卡片标题与说明</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>效果</strong></p>
+<p><a class="solitude-tag st-btn tag-button  has-icon " href="https://gohugo.io/" target="_blank" rel="noopener noreferrer"><i class="solitude fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Hugo 官网</span></a>
+
+<a class="solitude-tag st-btn tag-button blue outline has-icon " href="/" ><i class="solitude fas fa-house" aria-hidden="true"></i><span>描边按钮</span></a>
+
+<a class="solitude-tag st-btn tag-button block has-icon " href="/" ><i class="solitude fas fa-arrow-right" aria-hidden="true"></i><span>适合移动端换行的整行按钮</span></a>
+</p>
+<p><div class="solitude-tag tag-link-card"><a class="solitude-tag tag-link" href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" aria-label="Hugo：The world’s fastest framework for building websites"><div class="tag-link-tips"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>引用站外链接</div><div class="tag-link-bottom"><div class="tag-link-left"><i class="solitude fas fa-link"></i></div><div class="tag-link-right"><div class="tag-link-title">Hugo</div><div class="tag-link-sitename">The world’s fastest framework for building websites</div></div><i class="solitude fas fa-chevron-right"></i></div></a></div>
+
+<div class="solitude-tag tag-link-card"><a class="solitude-tag tag-link" href="/"  aria-label="站内链接与超长标题在窄屏下的截断和换行验证：返回示例站首页，检查移动端触控面积与键盘焦点状态。"><div class="tag-link-tips"><i class="fas fa-house" aria-hidden="true"></i>站内链接</div><div class="tag-link-bottom"><div class="tag-link-left"><i class="solitude fas fa-link"></i></div><div class="tag-link-right"><div class="tag-link-title">站内链接与超长标题在窄屏下的截断和换行验证</div><div class="tag-link-sitename">返回示例站首页，检查移动端触控面积与键盘焦点状态。</div></div><i class="solitude fas fa-chevron-right"></i></div></a></div>
+</p>
+<h3 id="图片">图片</h3>
+<p><code>img</code> 用于带说明的块级图片，<code>inlineImg</code> 用于跟随文字排列的小图片。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; img src=&#34;/img/default.avif&#34; alt=&#34;示例图片&#34; caption=&#34;主题默认封面&#34; &gt;}}
+{{&lt; inlineImg src=&#34;/img/logo.png&#34; alt=&#34;Logo&#34; height=&#34;24px&#34; &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<figure class="solitude-tag tag-image-wrap"><img class="solitude-tag tag-image" src="/img/demo/cover-shortcodes-v2.webp" alt="Solitude Shortcode 示例封面" loading="lazy" ><figcaption>本地 Shortcode 示例素材</figcaption></figure>
+
+<p>Solitude <img class="solitude-tag inline-img tag-inline-image no-lightbox" src="/img/logo.png" alt="Solitude Logo" style="height:24px" loading="lazy">
+ 与 Hugo 可以出现在同一行文字中。</p>
+<h3 id="视频与音频">视频与音频</h3>
+<p>YouTube、哔哩哔哩、原生音频和原生视频分别使用独立组件。外部媒体是否可播放仍取决于来源站点、网络环境与浏览器策略。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; youtube id=&#34;dQw4w9WgXcQ&#34; &gt;}}
+{{&lt; bvideo bvid=&#34;BV1xx411c7mD&#34; &gt;}}
+{{&lt; audio url=&#34;/media/example.mp3&#34; name=&#34;示例音频&#34; &gt;}}
+{{&lt; video url=&#34;/media/example.mp4&#34; poster=&#34;/img/default.avif&#34; &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<p><div class="solitude-tag video-container tag-video-embed tag-video-youtube"><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" title="YouTube video player" loading="lazy" allowfullscreen></iframe></div>
+
+<div class="solitude-tag video-container tag-video-embed tag-video-bilibili"><iframe src="https://player.bilibili.com/player.html?autoplay=0&bvid=BV1xx411c7mD" title="Bilibili video player" loading="lazy" allowfullscreen></iframe></div>
+
+<div class="solitude-tag audio tag-audio"><span class="tag-media-icon" aria-hidden="true"><i class="fas fa-music"></i></span><audio controls preload="metadata" aria-label="本地示例音频"><source src="/media/shortcodes/t-rex-roar.mp3">Your browser does not support the audio tag.</audio></div>
+
+<div class="solitude-tag video tag-video"><video controls preload="metadata" poster="/img/demo/cover-shortcodes-v2.webp"><source src="/media/shortcodes/flower.mp4">Your browser does not support the video tag.</video></div>
+</p>
+<h2 id="折叠隐藏与卡片">折叠、隐藏与卡片</h2>
+<h3 id="折叠面板">折叠面板</h3>
+<p><code>fold</code> 使用原生 <code>details</code> 结构，支持鼠标、触摸和键盘操作。添加 <code>open=true</code> 可让内容默认展开。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; fold title=&#34;展开内容&#34; open=true &gt;}}
+折叠区域内支持 **Markdown**。
+{{&lt; /fold &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<details class="solitude-tag tag-fold" ><summary class="tag-fold-summary"><span class="tag-fold-title">展开内容</span><span class="tag-fold-icon" aria-hidden="true"></span></summary><div class="tag-fold-content">折叠区域内支持 <strong>Markdown</strong>。</div></details>
+
+<details class="solitude-tag tag-fold" open><summary class="tag-fold-summary"><span class="tag-fold-title">默认展开的长标题折叠面板，用于检查移动端省略和多行正文布局</span><span class="tag-fold-icon" aria-hidden="true"></span></summary><div class="tag-fold-content">展开状态同样使用柔和表面、清晰分隔和可见的键盘焦点，不依赖鼠标悬停。</div></details>
+
+<h3 id="点击后显示">点击后显示</h3>
+<p>三个隐藏组件的区别只在呈现方式：<code>hideInline</code> 适合一句话，<code>hideBlock</code> 适合独立内容块，<code>hideToggle</code> 适合带标题的可切换区域。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; hideInline text=&#34;查看答案&#34; &gt;}}答案{{&lt; /hideInline &gt;}}
+{{&lt; hideBlock text=&#34;展开内容&#34; &gt;}}块级内容{{&lt; /hideBlock &gt;}}
+{{&lt; hideToggle title=&#34;阅读更多&#34; &gt;}}可切换内容{{&lt; /hideToggle &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<p>哪个组件适合藏在一句话里？<span class="solitude-tag tag-hide tag-hide-inline"><button type="button" class="tag-hide-button" aria-expanded="false" aria-controls="tag-hide-content-33">查看答案</button><span id="tag-hide-content-33" class="tag-hide-content" hidden>hideInline</span></span>
+</p>
+<p><div class="solitude-tag tag-hide tag-hide-block"><button type="button" class="tag-hide-button" aria-expanded="false" aria-controls="tag-hide-content-34">点击展开</button><div id="tag-hide-content-34" class="tag-hide-content" hidden>块级隐藏内容可以包含 <strong>Markdown</strong>。</div></div>
+
+<div class="solitude-tag tag-hide tag-hide-toggle"><button type="button" class="tag-hide-button" aria-expanded="false" aria-controls="tag-hide-content-35">可切换内容</button><div id="tag-hide-content-35" class="tag-hide-content" hidden>这里同样支持 Markdown，并保留明确的展开状态。</div></div>
+</p>
+<h3 id="内容卡片">内容卡片</h3>
+<p><code>card</code> 用于推荐项目、文章或资源。封面是可选项，没有封面时会自动切换到纯内容布局。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; card title=&#34;Hugo 卡片&#34; url=&#34;https://gohugo.io/&#34;
+    cover=&#34;/img/default.avif&#34; tag=&#34;资源&#34; star=&#34;5&#34; &gt;}}
+卡片说明
+{{&lt; /card &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<table>
+	<thead>
+			<tr>
+					<th>参数</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>title</code></td>
+					<td>卡片标题，也可使用 <code>name</code></td>
+			</tr>
+			<tr>
+					<td><code>url</code></td>
+					<td>可选的跳转地址</td>
+			</tr>
+			<tr>
+					<td><code>cover</code></td>
+					<td>可选封面，也可使用 <code>bg</code></td>
+			</tr>
+			<tr>
+					<td><code>tag</code> / <code>star</code></td>
+					<td>分类标签与评分</td>
+			</tr>
+			<tr>
+					<td><code>width</code> / <code>height</code></td>
+					<td>可选尺寸，建议优先沿用默认响应式宽度</td>
+			</tr>
+	</tbody>
+</table>
+<p>
+
+
+
+
+
+
+<article
+  class="solitude-tag card_box tag-card has-cover has-action"
+  style="width:100%;"
+>
+  
+    <div class="card_cover" aria-hidden="true" style="background-image:url('/img/demo/cover-shortcodes-v2.webp')"></div>
+  
+  <div class="card_body">
+    <div class="card_top">
+      
+      <span class="card_tag">封面卡片</span>
+    </div>
+    <div class="card_mask card_info">
+      <div class="card_content">
+        <span class="card_title">Hugo 卡片</span>
+        <span class="card_description">展示主题与重点内容</span>
+      </div>
+      <div class="card_footer">
+        <div class="card_rating" aria-label="评分 5 / 5">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+        </div>
+        
+          <a
+            class="card_action"
+            href="https://gohugo.io/"
+            aria-label="查看详情：Hugo 卡片"
+            target="_blank" rel="noopener noreferrer"
+          ><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        
+      </div>
+    </div>
+  </div>
+</article>
+
+
+
+
+
+
+
+
+<article
+  class="solitude-tag card_box tag-card no-cover has-action"
+  style="width:100%;"
+>
+  
+  <div class="card_body">
+    <div class="card_top">
+      
+      <span class="card_tag">纯内容</span>
+    </div>
+    <div class="card_mask card_info">
+      <div class="card_content">
+        <span class="card_title">无封面卡片</span>
+        <span class="card_description">简洁，也保持完整层级</span>
+      </div>
+      <div class="card_footer">
+        <div class="card_rating" aria-label="评分 4 / 5">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+        </div>
+        
+          <a
+            class="card_action"
+            href="https://gohugo.io/"
+            aria-label="查看详情：无封面卡片"
+            target="_blank" rel="noopener noreferrer"
+          ><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        
+      </div>
+    </div>
+  </div>
+</article>
+</p>
+<h2 id="数据与可视化">数据与可视化</h2>
+<h3 id="mermaid-流程图">Mermaid 流程图</h3>
+<p><code>mermaid</code> 直接接收 Mermaid 语法，适合流程图、时序图、状态图等结构化图形。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; mermaid &gt;}}
+flowchart LR
+  Hexo --&gt; Hugo
+  Hugo --&gt; HTML
+{{&lt; /mermaid &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<div class="solitude-tag tag-mermaid mermaid">flowchart LR
+  Hexo --&gt; Hugo
+  Hugo --&gt; HTML</div>
+
+<h3 id="chartjs-图表">Chart.js 图表</h3>
+<p><code>chartjs</code> 支持 <code>id</code>、<code>layout</code>、<code>width</code> 和 <code>description</code> 参数。正文必须是合法 JSON。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; chartjs description=&#34;三期构建趋势&#34; &gt;}}
+{&#34;type&#34;:&#34;line&#34;,&#34;data&#34;:{&#34;labels&#34;:[&#34;一&#34;,&#34;二&#34;,&#34;三&#34;],&#34;datasets&#34;:[{&#34;label&#34;:&#34;趋势&#34;,&#34;data&#34;:[1,3,2]}]}}
+{{&lt; /chartjs &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<div class="solitude-tag chartjs-container tag-chart " data-chartjs-id="chartjs-39" ><pre class="chartjs-src" hidden>{&#34;type&#34;:&#34;line&#34;,&#34;data&#34;:{&#34;labels&#34;:[&#34;一&#34;,&#34;二&#34;,&#34;三&#34;],&#34;datasets&#34;:[{&#34;label&#34;:&#34;趋势&#34;,&#34;data&#34;:[1,3,2]}]}}</pre><div class="chartjs-desc">三期构建趋势</div></div>
+
+<h3 id="乐谱与动态文字">乐谱与动态文字</h3>
+<p><code>score</code> 使用 ABC 记谱文本，<code>typeit</code> 用 <code>speed</code> 控制逐字显示速度。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; typeit speed=&#34;60&#34; &gt;}}TypeIt 动态文本{{&lt; /typeit &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<div class="solitude-tag abc-music-sheet tag-score" data-params="{}" aria-label="Music notation">X:1
+T:Hugo migration
+M:4/4
+K:C
+C D E F|G A B c|</div>
+
+<div class="solitude-tag tag-typeit typeit"><span id="typeit-41" data-typeit data-speed="60">TypeIt 动态文本</span></div>
+
+<h2 id="仓库与站点资源">仓库与站点资源</h2>
+<h3 id="仓库卡片">仓库卡片</h3>
+<p>四个仓库组件使用同样的 <code>repo=&quot;组织/仓库&quot;</code> 写法；自建 Gitea 还需要提供 <code>host</code>。仓库数据由浏览器访问对应平台 API，因此加载状态可能受网络或频率限制影响。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; github repo=&#34;gohugoio/hugo&#34; &gt;}}
+{{&lt; gitlab repo=&#34;gitlab-org/gitlab&#34; &gt;}}
+{{&lt; gitee repo=&#34;mirrors/hugo&#34; &gt;}}
+{{&lt; gitea repo=&#34;go-gitea/gitea&#34; host=&#34;https://gitea.com&#34; &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<p><article class="solitude-tag repo-card tag-repo" data-repo-provider="github" data-repo-endpoint="https://api.github.com/repos/gohugoio/hugo" aria-busy="true"><div class="repo-card-header"><span class="repo-provider"><i class="fab fa-github" aria-hidden="true"></i>GitHub</span><img class="repo-language no-lightbox" alt="" loading="lazy" hidden></div><a class="repo-title" href="https://github.com/gohugoio/hugo" target="_blank" rel="noopener noreferrer">hugo</a><p class="repo-desc">正在读取仓库信息…</p><div class="repo-card-footer"><div class="repo-gist" aria-label="Repository statistics"><span><i class="fas fa-star" aria-hidden="true"></i><span class="repo-stars">—</span></span><span><i class="fas fa-code-branch" aria-hidden="true"></i><span class="repo-forks">—</span></span></div><span class="repo-status" role="status">加载中</span></div></article>
+
+
+<article class="solitude-tag repo-card tag-repo" data-repo-provider="gitlab" data-repo-endpoint="https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab" aria-busy="true"><div class="repo-card-header"><span class="repo-provider"><i class="fab fa-gitlab" aria-hidden="true"></i>GitLab</span><img class="repo-language no-lightbox" alt="" loading="lazy" hidden></div><a class="repo-title" href="https://gitlab.com/gitlab-org/gitlab" target="_blank" rel="noopener noreferrer">gitlab</a><p class="repo-desc">正在读取仓库信息…</p><div class="repo-card-footer"><div class="repo-gist" aria-label="Repository statistics"><span><i class="fas fa-star" aria-hidden="true"></i><span class="repo-stars">—</span></span><span><i class="fas fa-code-branch" aria-hidden="true"></i><span class="repo-forks">—</span></span></div><span class="repo-status" role="status">加载中</span></div></article>
+
+
+<article class="solitude-tag repo-card tag-repo" data-repo-provider="gitee" data-repo-endpoint="https://gitee.com/api/v5/repos/mirrors/hugo" aria-busy="true"><div class="repo-card-header"><span class="repo-provider"><i class="fab fa-git-alt" aria-hidden="true"></i>Gitee</span><img class="repo-language no-lightbox" alt="" loading="lazy" hidden></div><a class="repo-title" href="https://gitee.com/mirrors/hugo" target="_blank" rel="noopener noreferrer">hugo</a><p class="repo-desc">正在读取仓库信息…</p><div class="repo-card-footer"><div class="repo-gist" aria-label="Repository statistics"><span><i class="fas fa-star" aria-hidden="true"></i><span class="repo-stars">—</span></span><span><i class="fas fa-code-branch" aria-hidden="true"></i><span class="repo-forks">—</span></span></div><span class="repo-status" role="status">加载中</span></div></article>
+
+
+<article class="solitude-tag repo-card tag-repo" data-repo-provider="gitea" data-repo-endpoint="https://gitea.com/api/v1/repos/go-gitea/gitea" aria-busy="true"><div class="repo-card-header"><span class="repo-provider"><i class="fab fa-git-alt" aria-hidden="true"></i>Gitea</span><img class="repo-language no-lightbox" alt="" loading="lazy" hidden></div><a class="repo-title" href="https://gitea.com/go-gitea/gitea" target="_blank" rel="noopener noreferrer">gitea</a><p class="repo-desc">正在读取仓库信息…</p><div class="repo-card-footer"><div class="repo-gist" aria-label="Repository statistics"><span><i class="fas fa-star" aria-hidden="true"></i><span class="repo-stars">—</span></span><span><i class="fas fa-code-branch" aria-hidden="true"></i><span class="repo-forks">—</span></span></div><span class="repo-status" role="status">加载中</span></div></article>
+
+</p>
+<h3 id="友链列表">友链列表</h3>
+<p><code>flink</code> 的正文是 YAML 数据。一个组件可以包含多个分组，每个分组下可以继续放置多个站点。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; flink &gt;}}
+- class_name: 官方资源
+  class_desc: Hugo 官方网站
+  link_list:
+    - name: Hugo
+      link: https://gohugo.io/
+      avatar: https://gohugo.io/images/hugo-logo-wide.svg
+      descr: 世界上最快的网站构建框架
+{{&lt; /flink &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+
+<div class="solitude-tag flink tag-flink">
+  
+    <div class="flink-name">官方资源</div>
+    <div class="flink-desc">Hugo 官方网站</div>
+    <div class="flink-list">
+      
+        <div class="flink-list-item">
+          <a class="cf-friends-link" href="https://gohugo.io/" title="Hugo" target="_blank" rel="noopener noreferrer">
+            <img class="flink-avatar cf-friends-avatar no-lightbox" src="https://gohugo.io/images/hugo-logo-wide.svg" alt="" loading="lazy">
+            <div class="flink-item-info">
+              <span class="flink-item-name cf-friends-name">Hugo</span>
+              <span class="flink-item-desc" title="世界上最快的网站构建框架">世界上最快的网站构建框架</span>
+            </div>
+          </a>
+        </div>
+      
+    </div>
+  
+</div>
+
+<h2 id="布局与内容集合">布局与内容集合</h2>
+<h3 id="图库与图库分组">图库与图库分组</h3>
+<p><code>gallery</code> 负责瀑布流容器，内部使用 <code>galleryItem</code> 放置不同宽高的图片；<code>columns</code> 可指定桌面端列数。<code>galleryGroup</code> 则用于创建带封面、说明和链接的图库入口。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; gallery columns=&#34;2&#34; &gt;}}
+{{&lt; galleryItem src=&#34;/img/default.avif&#34; alt=&#34;Gallery 1&#34; &gt;}}
+{{&lt; galleryItem src=&#34;/img/default.avif&#34; alt=&#34;Gallery 2&#34; &gt;}}
+{{&lt; galleryItem src=&#34;/img/default.avif&#34; alt=&#34;Gallery 3&#34; &gt;}}
+{{&lt; galleryItem src=&#34;/img/default.avif&#34; alt=&#34;Gallery 4&#34; &gt;}}
+{{&lt; /gallery &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<div class="solitude-tag tag-gallery gallery-container" data-columns="2">
+<div class="solitude-tag tag-gallery-item gallery-item"><img class="nolazyload" src="/img/demo/about/music-listening-v2.webp" alt="音乐主题示例图片" loading="lazy"></div>
+
+<div class="solitude-tag tag-gallery-item gallery-item"><img class="nolazyload" src="/img/demo/generated/solitude-crystal-orbit.png" alt="Solitude 水晶轨道" loading="lazy"></div>
+
+<div class="solitude-tag tag-gallery-item gallery-item"><img class="nolazyload" src="/img/demo/about/personality-enfj-v2.png" alt="ENFJ 性格主题图片" loading="lazy"></div>
+
+<div class="solitude-tag tag-gallery-item gallery-item"><img class="nolazyload" src="/img/brand/creative-space.webp" alt="纸雕创作空间插画" loading="lazy"></div>
+
+<div class="solitude-tag tag-gallery-item gallery-item"><img class="nolazyload" src="/img/demo/about/game-apex-v1.webp" alt="游戏主题示例图片" loading="lazy"></div>
+
+</div>
+
+<figure class="solitude-tag tag-gallery-group gallery-group"><img class="gallery-group-img no-lightbox" src="/img/demo/cover-shortcodes-v2.webp" alt="Group Image Gallery"><figcaption><div class="gallery-group-name">图库分组</div><p>用于聚合同一主题下的一组图片。</p><a href="/"></a></figcaption></figure>
+
+<h3 id="标签页">标签页</h3>
+<p><code>tabs</code> 作为容器，每个 <code>tab</code> 提供标题和内容。为同一篇文章里的每组标签页设置唯一 <code>id</code>，可以避免状态互相影响。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; tabs id=&#34;demo-tabs&#34; &gt;}}
+{{&lt; tab title=&#34;第一个&#34; &gt;}}第一个标签页{{&lt; /tab &gt;}}
+{{&lt; tab title=&#34;第二个&#34; &gt;}}第二个标签页{{&lt; /tab &gt;}}
+{{&lt; /tabs &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<div class="solitude-tag tag-tabs tabs" id="demo-tabs" data-solitude-tabs><div class="tab-contents">
+<section class="tab-item-content active" id="tab-0" data-tab-title="第一个" data-tab-icon="">第一个标签页</section>
+
+<section class="tab-item-content" id="tab-1" data-tab-title="第二个" data-tab-icon="">第二个标签页</section>
+
+<section class="tab-item-content" id="tab-2" data-tab-title="用于验证横向滚动的较长标签标题" data-tab-icon="">窄屏下标签导航可以横向滚动，并保留完整的键盘操作。</section>
+
+</div></div>
+
+<h3 id="时间线">时间线</h3>
+<p>时间线由 <code>timeline</code> 和一个或多个 <code>timenode</code> 组成。时间与标题应保持简短，详细说明放在节点正文中。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; timeline title=&#34;迁移时间线&#34; &gt;}}
+{{&lt; timenode time=&#34;2026-08-21&#34; title=&#34;Hugo 版本&#34; &gt;}}
+完成原生主题迁移。
+{{&lt; /timenode &gt;}}
+{{&lt; /timeline &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<div class="solitude-tag timeline tag-timeline "><div class="timeline-item headline"><div class="timeline-item-title"><div class="item-circle">迁移时间线</div></div></div>
+<div class="timeline-item solitude-tag timenode tag-timenode"><div class="timeline-item-title meta"><div class="item-circle"><p>2026-08-21</p></div></div><div class="timeline-item-content body"><strong>Hugo 版本</strong>完成原生主题迁移。</div></div>
+
+<div class="timeline-item solitude-tag timenode tag-timenode"><div class="timeline-item-title meta"><div class="item-circle"><p>2026-08-25</p></div></div><div class="timeline-item-content body"><strong>文档重组</strong>补充写法、参数与真实效果，让组件更容易检索和复用。</div></div>
+
+</div>
+
+<h3 id="系列文章与视频集合">系列文章与视频集合</h3>
+<p><code>series</code> 会读取文章 Front Matter 中同名的 <code>series</code>，并按日期生成文章列表。<code>videos</code> 则把正文中的每行地址渲染为一个原生视频播放器。</p>
+<figure class="code-block" data-code-block data-language="go-html-template">
+  <figcaption class="code-block__toolbar">
+    <span class="code-block__language">go-html-template</span>
+      <button class="code-block__copy" type="button" data-code-copy>复制</button>
+  </figcaption>
+  <div class="code-block__viewport">
+    <pre class="code-block__fallback" tabindex="0"><code class="language-go-html-template">{{&lt; series name=&#34;官方示例&#34; &gt;}}
+
+{{&lt; videos col=&#34;2&#34; &gt;}}
+/media/shortcodes/flower.mp4
+/media/shortcodes/friday.mp4
+{{&lt; /videos &gt;}}</code></pre>
+  </div>
+  <button class="code-block__expand" type="button" data-code-expand hidden>展开全部</button>
+</figure>
+<ol class="solitude-tag series-items tag-series"><li><a href="/r/20260818.html" title="从 Hexo 迁移到 Hugo：URL 与 Front Matter">从 Hexo 迁移到 Hugo：URL 与 Front Matter</a></li><li><a href="/r/shortcode-showcase.html" title="Solitude Hugo Shortcode 使用指南">Solitude Hugo Shortcode 使用指南</a></li><li><a href="/r/feature-pages.html" title="用数据文件构建特色页面">用数据文件构建特色页面</a></li><li><a href="/r/homepage-and-aside.html" title="配置首页推荐与侧栏组合">配置首页推荐与侧栏组合</a></li><li><a href="/r/getting-started.html" title="开始使用 Solitude Hugo">开始使用 Solitude Hugo</a></li></ol>
+
+<div class="solitude-tag videos tag-videos" data-columns="2"><video controls preload="metadata"><source src="/media/shortcodes/flower.mp4"></video><video controls preload="metadata"><source src="/media/shortcodes/friday.mp4"></video></div>
+
+<h2 id="使用建议">使用建议</h2>
+<ol>
+<li>先用标准 Markdown 完成正文，只在标准语法无法表达时引入 shortcode。</li>
+<li>一个组件解决一种内容关系，避免为了装饰而层层嵌套。</li>
+<li>图片和媒体补全替代文本或标题，并优先选择稳定、可控的资源地址。</li>
+<li>发布前执行完整构建，再在桌面端与移动端检查长标题、代码块、表格和交互组件。</li>
+</ol>
+
+
+
+
+  
+
+<aside class="solitude-tag note success modern no-icon has-icon">
+  <span class="note-icon" aria-hidden="true"><i class="fas fa-circle-check"></i></span>
+  <div class="note-content">如果你正在迁移 Hexo 文章，可以先按组件名称替换旧标签，再对照本文逐项调整参数。这样比一次性改写整篇文章更容易定位构建错误。</div>
+</aside>
+
+</article>
+      
+
+
+
+
+
+
+<section class="post-copyright" aria-label="文章版权">
+  <div class="post-copyright__author_group">
+    <a class="post-copyright__author_img post-copyright__author_img--layered" href="/about/" aria-label="作者: richfan">
+      <img class="post-copyright__author_img_back" src="/img/demo/cover-shortcodes-v2.webp" alt="" aria-hidden="true">
+      <img class="post-copyright__author_img_front" src="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png" alt="richfan">
+    </a>
+    <div class="post-copyright__author_name">richfan</div>
+    <div class="post-copyright__author_desc">久坐樊笼里，复得返自然</div>
+  </div>
+
+  
+
+  
+    <div class="post-copyright__notice">
+      <div class="post-copyright-info">
+        
+          本文采用
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+          协议，由
+          <a href="/">樊尘刹记</a>
+          发布。
+        
+      </div>
+    </div>
+  
+</section>
+
+      <div class="post-tools-right"><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/shortcode/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>Shortcode<span class="tagsPageCount">1</span></span></a><a class="post-meta__tags" href="/tags/markdown/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>Markdown<span class="tagsPageCount">1</span></span></a><a class="post-meta__tags" href="/tags/hugo/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>Hugo<span class="tagsPageCount">5</span></span></a></div></div></div>
+      <nav class="needEndHide pagination-post" id="pagination" aria-label="文章导航"><div class="prev-post pull-left"><a href="/r/20260818.html"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">从 Hexo 迁移到 Hugo：URL 与 Front Matter</div></div></a></div><div class="next-post pull-right"><a href="/r/feature-pages.html"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">用数据文件构建特色页面</div></div></a></div></nav>
+
+
+  
+  
+    <section class="relatedPosts" aria-labelledby="related-posts-title">
+      <div class="headline">
+        <i class="solitude fas fa-star" aria-hidden="true"></i>
+        <span id="related-posts-title">喜欢这篇文章的人也看了</span>
+        <button class="relatedPosts-random" type="button" data-solitude-action="randomPost">
+          随便逛逛
+        </button>
+      </div>
+      <div class="relatedPosts-list">
+        
+          <article class="relatedPosts-item">
+            <a class="relatedPosts-link" href="/r/20260818.html">
+              <img class="cover" src="/img/demo/cover-legacy-url-v2.webp" alt="" loading="lazy" decoding="async">
+              <div class="content is-center">
+                <div class="title">从 Hexo 迁移到 Hugo：URL 与 Front Matter</div>
+                <time class="date" datetime="2026-08-21">2026-08-21</time>
+              </div>
+            </a>
+          </article>
+        
+      </div>
+    </section>
+  
+
+
+
+
+  <section id="post-comment">
+    <div class="comment-head"><div class="comment-headline"><i class="solitude fas fa-comments"></i><span>评论</span></div></div>
+    <div class="comment-wrap">
+      
+        
+        
+          <div class="comment-item giscus-comment"><script data-pjax src="https://giscus.app/client.js" data-repo="" data-repo-id="" data-category-id="" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="zh-cn" crossorigin="anonymous" async></script></div>
+        
+      
+    </div>
+  </section>
+
+
+    </div>
+    
+
+  
+  
+  <div class="aside-content" id="aside-content">
+    
+
+  
+<div class="card-widget card-info"><div class="card-content"><div class="card-info-avatar is-center"><div class="top-group"><div class="sayhi" id="sayhi" data-solitude-action="changeWittyWord"></div></div></div><div class="avatar"><img src="https://files.seeusercontent.com/2026/03/11/Guv4/avatar.avif" alt="richfan" loading="lazy" decoding="async"><span class="sticker sticker-emoji" aria-hidden="true">😊</span></div><div class="description">这里集中展示页面能力、配置方式与真实使用示例。</div><div class="bottom-group"><span class="left"><div class="name">richfan</div><div class="desc">学习、记录、分享</div></span><div class="social-icons is-center"><a class="social-icon" href="https://github.com/richbridge" title="GitHub"><i class="solitude fab fa-github"></i></a></div></div></div></div>
+
+
+
+    <div class="sticky_layout">
+      <div class="card-widget" id="card-toc">
+  <div class="item-headline"><i class="solitude fas fa-bars"></i><span>目录</span></div>
+  <div class="toc-content" id="toc-content">
+    <ol class="toc"><li class="toc-item toc-level-2">
+      <a class="toc-link" href="#%e5%bc%80%e5%a7%8b%e4%b9%8b%e5%89%8d"><span class="toc-text">开始之前</span></a></li><li class="toc-item toc-level-2">
+      <a class="toc-link" href="#%e6%96%87%e6%9c%ac%e4%b8%8e%e7%8a%b6%e6%80%81"><span class="toc-text">文本与状态</span></a><ol class="toc-child"><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e5%bd%a9%e8%89%b2%e6%96%87%e6%9c%ac%e4%b8%8e%e6%a0%87%e7%ad%be"><span class="toc-text">彩色文本与标签</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e6%8f%90%e7%a4%ba%e6%a1%86"><span class="toc-text">提示框</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e9%80%89%e6%8b%a9%e5%bf%ab%e6%8d%b7%e9%94%ae%e4%b8%8e%e9%9a%90%e8%97%8f%e6%96%87%e5%ad%97"><span class="toc-text">选择、快捷键与隐藏文字</span></a></li></ol></li><li class="toc-item toc-level-2">
+      <a class="toc-link" href="#%e9%93%be%e6%8e%a5%e6%8c%89%e9%92%ae%e4%b8%8e%e5%aa%92%e4%bd%93"><span class="toc-text">链接、按钮与媒体</span></a><ol class="toc-child"><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e6%8c%89%e9%92%ae%e4%b8%8e%e9%93%be%e6%8e%a5%e5%8d%a1%e7%89%87"><span class="toc-text">按钮与链接卡片</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e5%9b%be%e7%89%87"><span class="toc-text">图片</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e8%a7%86%e9%a2%91%e4%b8%8e%e9%9f%b3%e9%a2%91"><span class="toc-text">视频与音频</span></a></li></ol></li><li class="toc-item toc-level-2">
+      <a class="toc-link" href="#%e6%8a%98%e5%8f%a0%e9%9a%90%e8%97%8f%e4%b8%8e%e5%8d%a1%e7%89%87"><span class="toc-text">折叠、隐藏与卡片</span></a><ol class="toc-child"><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e6%8a%98%e5%8f%a0%e9%9d%a2%e6%9d%bf"><span class="toc-text">折叠面板</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e7%82%b9%e5%87%bb%e5%90%8e%e6%98%be%e7%a4%ba"><span class="toc-text">点击后显示</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e5%86%85%e5%ae%b9%e5%8d%a1%e7%89%87"><span class="toc-text">内容卡片</span></a></li></ol></li><li class="toc-item toc-level-2">
+      <a class="toc-link" href="#%e6%95%b0%e6%8d%ae%e4%b8%8e%e5%8f%af%e8%a7%86%e5%8c%96"><span class="toc-text">数据与可视化</span></a><ol class="toc-child"><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#mermaid-%e6%b5%81%e7%a8%8b%e5%9b%be"><span class="toc-text">Mermaid 流程图</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#chartjs-%e5%9b%be%e8%a1%a8"><span class="toc-text">Chart.js 图表</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e4%b9%90%e8%b0%b1%e4%b8%8e%e5%8a%a8%e6%80%81%e6%96%87%e5%ad%97"><span class="toc-text">乐谱与动态文字</span></a></li></ol></li><li class="toc-item toc-level-2">
+      <a class="toc-link" href="#%e4%bb%93%e5%ba%93%e4%b8%8e%e7%ab%99%e7%82%b9%e8%b5%84%e6%ba%90"><span class="toc-text">仓库与站点资源</span></a><ol class="toc-child"><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e4%bb%93%e5%ba%93%e5%8d%a1%e7%89%87"><span class="toc-text">仓库卡片</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e5%8f%8b%e9%93%be%e5%88%97%e8%a1%a8"><span class="toc-text">友链列表</span></a></li></ol></li><li class="toc-item toc-level-2">
+      <a class="toc-link" href="#%e5%b8%83%e5%b1%80%e4%b8%8e%e5%86%85%e5%ae%b9%e9%9b%86%e5%90%88"><span class="toc-text">布局与内容集合</span></a><ol class="toc-child"><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e5%9b%be%e5%ba%93%e4%b8%8e%e5%9b%be%e5%ba%93%e5%88%86%e7%bb%84"><span class="toc-text">图库与图库分组</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e6%a0%87%e7%ad%be%e9%a1%b5"><span class="toc-text">标签页</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e6%97%b6%e9%97%b4%e7%ba%bf"><span class="toc-text">时间线</span></a></li><li class="toc-item toc-level-3">
+      <a class="toc-link" href="#%e7%b3%bb%e5%88%97%e6%96%87%e7%ab%a0%e4%b8%8e%e8%a7%86%e9%a2%91%e9%9b%86%e5%90%88"><span class="toc-text">系列文章与视频集合</span></a></li></ol></li><li class="toc-item toc-level-2">
+      <a class="toc-link" href="#%e4%bd%bf%e7%94%a8%e5%bb%ba%e8%ae%ae"><span class="toc-text">使用建议</span></a></li></ol>
+  </div>
+</div>
+
+      
+
+  
+
+<div class="card-widget card-recent-post"><div class="item-headline"><i class="solitude fas fa-map"></i><span>最新文章</span></div><div class="aside-list"><a class="aside-list-item" href="/r/getting-started.html" title="开始使用 Solitude Hugo"><div class="thumbnail"><img src="/img/demo/cover-getting-started-v2.webp" alt="" loading="lazy"></div><div class="content"><span class="title">开始使用 Solitude Hugo</span><span class="categories">快速开始</span></div></a><a class="aside-list-item" href="/r/homepage-and-aside.html" title="配置首页推荐与侧栏组合"><div class="thumbnail"><img src="/img/demo/cover-pagination-v2.webp" alt="" loading="lazy"></div><div class="content"><span class="title">配置首页推荐与侧栏组合</span><span class="categories">配置指南</span></div></a><a class="aside-list-item" href="/r/feature-pages.html" title="用数据文件构建特色页面"><div class="thumbnail"><img src="/img/demo/cover-pagination-page-two-v2.webp" alt="" loading="lazy"></div><div class="content"><span class="title">用数据文件构建特色页面</span><span class="categories">配置指南</span></div></a><a class="aside-list-item" href="/r/shortcode-showcase.html" title="Solitude Hugo Shortcode 使用指南"><div class="thumbnail"><img src="/img/demo/cover-shortcodes-v2.webp" alt="" loading="lazy"></div><div class="content"><span class="title">Solitude Hugo Shortcode 使用指南</span><span class="categories">内容组件</span></div></a><a class="aside-list-item" href="/r/20260818.html" title="从 Hexo 迁移到 Hugo：URL 与 Front Matter"><div class="thumbnail"><img src="/img/demo/cover-legacy-url-v2.webp" alt="" loading="lazy"></div><div class="content"><span class="title">从 Hexo 迁移到 Hugo：URL 与 Front Matter</span><span class="categories">迁移指南</span></div></a></div></div>
+
+
+
+
+  <div class="card-widget card-recent-comment"><div class="item-headline"><i class="solitude fas fa-comment"></i><span>最近评论</span><a class="recent-comment-more" href="/recentcomments/" title="更多" aria-label="更多"><i class="solitude fas fa-circle-chevron-right" aria-hidden="true"></i></a></div><div class="aside-list" data-comment-provider="giscus" aria-live="polite" aria-busy="true"><div class="comment-loading" role="status">正在加载评论…</div></div></div>
+
+
+
+  <div class="card-widget card-tags card-archives card-webinfo card-allinfo">
+<div class="card-tag-cloud"><a href="/tags/hugo/">Hugo<sup>5</sup></a><a href="/tags/hexo/">Hexo<sup>1</sup></a><a href="/tags/markdown/">Markdown<sup>1</sup></a><a href="/tags/shortcode/">Shortcode<sup>1</sup></a><a href="/tags/solitude/">Solitude<sup>1</sup></a><a href="/tags/url/">URL<sup>1</sup></a><a href="/tags/%E4%BE%A7%E6%A0%8F/">侧栏<sup>1</sup></a><a href="/tags/%E6%95%B0%E6%8D%AE%E6%96%87%E4%BB%B6/">数据文件<sup>1</sup></a><a href="/tags/%E7%89%B9%E8%89%B2%E9%A1%B5%E9%9D%A2/">特色页面<sup>1</sup></a><a href="/tags/%E9%A6%96%E9%A1%B5/">首页<sup>1</sup></a></div>
+<hr>
+<div class="webinfo"><div class="webinfo-item"><div class="item-name">文章</div><div class="item-count">5</div></div><div class="webinfo-item"><div class="item-name">运行时间</div><div class="item-count runtimeshow"></div></div><div class="webinfo-item"><div class="item-name">最后更新</div><time class="item-count" datetime="2026-12-03">2026-12-03</time></div><div class="webinfo-item"><div class="item-name">总字数</div><div class="item-count">1362</div></div></div>
+</div>
+
+
+    </div>
+  </div>
+
+
+  </main>
+
+      <footer id="footer">
+
+
+
+
+
+
+
+
+  <div id="footer_deal">
+    
+      <a class="deal_link" href="https://github.com/richbridge" title="GitHub" aria-label="GitHub"><i class="solitude fab fa-github" aria-hidden="true"></i></a>
+    
+    
+      <button class="footer_mini_logo nolazyload" id="footer_mini_logo" type="button" data-solitude-action="toTop" title="返回顶部" aria-label="返回顶部">
+        <img src="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png" alt="" aria-hidden="true">
+      </button>
+    
+    
+      <a class="deal_link" href="/index.xml" title="订阅" aria-label="订阅"><i class="solitude fas fa-rss" aria-hidden="true"></i></a>
+    
+  </div>
+
+
+
+  <div id="st-footer">
+    
+      <div class="footer-group">
+        <h3 class="footer-title">关于</h3>
+        <div class="footer-links">
+          <a class="footer-item" href="/links/" title="友链">友链</a><a class="footer-item" href="/about/" title="关于主题">关于主题</a>
+        </div>
+      </div>
+    
+      <div class="footer-group">
+        <h3 class="footer-title">探索</h3>
+        <div class="footer-links">
+          <a class="footer-item" href="/archives/" title="文章">文章</a><a class="footer-item" href="/categories/" title="分类">分类</a><a class="footer-item" href="/tags/" title="标签">标签</a>
+        </div>
+      </div>
+    
+      <div class="footer-group">
+        <h3 class="footer-title">项目</h3>
+        <div class="footer-links">
+          <a class="footer-item" href="https://fanrich.eu.org" title="官方文档">官方文档</a><a class="footer-item" href="https://github.com/richbridge" title="GitHub">GitHub</a>
+        </div>
+      </div>
+    
+    
+  </div>
+
+
+<div id="footer-bar">
+  <div class="footer-bar-links">
+    <div class="footer-bar-left">
+      <div class="copyright">
+        © 2020 – 2026 By
+        <a class="footer-bar-link" href="/">
+          <img class="author-avatar" src="https://files.seeusercontent.com/2026/04/08/jo2D/logo.png" alt="" aria-hidden="true">
+          richfan
+        </a>
+      </div>
+      <div class="beian-group">
+        
+        <a class="footer-bar-link" href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">框架： Hugo</a>
+        <a class="footer-bar-link" href="https://github.com/everfu/hugo-solitude" target="_blank" rel="noopener noreferrer">主题： Solitude</a>
+      </div>
+    </div>
+    
+      <div class="footer-bar-right">
+        
+          
+          <a class="footer-bar-link" href="/index.xml" title="订阅" aria-label="订阅">
+            
+              订阅
+            
+          </a>
+        
+      </div>
+    
+  </div>
+</div>
+
+<div class="comment-barrage needEndHide"></div>
+</footer>
+    </div>
+    <div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><button class="search-close-button" type="button"><i class="solitude fas fa-xmark"></i></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input local-search-box--input" id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="输入关键词快速查找"></div><div id="search-suggestions"></div><ul class="local-hits" id="search-results" hidden></ul><nav id="search-pagination" aria-label="搜索"></nav><div id="search-tips"></div></div></div></div><div id="search-mask"></div>
+
+    
+<div class="needEndHide" id="nav-music">
+  <button class="music-capsule-hitarea" type="button" data-solitude-action="handleMusicClick" data-solitude-event="true" aria-keyshortcuts="ArrowLeft ArrowRight Home End" aria-label="播放音乐" title="播放音乐"></button>
+  <output class="music-progress-tooltip" aria-hidden="true">0:00 / 0:00</output>
+  <span class="music-progress-status" role="status" aria-live="polite"></span>
+  <div id="nav-music-hoverTips">
+    <button class="music-control-btn" id="music-prev" type="button" data-solitude-action="musicSkipBack" data-solitude-stop="true" aria-label="切换到上一首" title="切换到上一首"><i class="solitude fas fa-backward-step" aria-hidden="true"></i></button>
+    <button class="music-control-btn" id="music-pause" type="button" data-solitude-action="musicToggle" data-solitude-stop="true" aria-label="暂停音乐" title="暂停音乐"><i class="solitude fas fa-pause" aria-hidden="true"></i></button>
+    <button class="music-control-btn" id="music-play" type="button" data-solitude-action="musicToggle" data-solitude-stop="true" aria-label="播放音乐" title="播放音乐"><i class="solitude fas fa-play" aria-hidden="true"></i></button>
+    <button class="music-control-btn" id="music-next" type="button" data-solitude-action="musicSkipForward" data-solitude-stop="true" aria-label="切换到下一首" title="切换到下一首"><i class="solitude fas fa-forward-step" aria-hidden="true"></i></button>
+  </div>
+  <meting-js id="8407304077" server="netease" type="playlist" mutex="true" volume="0.8" preload="none" theme="var(--efu-main)" data-lrctype="0" order="random"></meting-js>
+</div>
+
+    
+<script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script>
+<script defer src="/js/third_party/waterfall.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/typeit@8.8.7/dist/index.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.js"></script>
+
+<script>window.meting_api="https://api.injahow.cn/meting/?server=:server\u0026type=:type\u0026id=:id\u0026r=:r";</script><script defer src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/meting@2.0.2/dist/Meting.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/colorthief@3.4.0/dist/umd/color-thief.global.min.js"></script>
+<script type="module" src="/js/solitude.801557147aa50ea5d189cac784ab7ac5b5b2dacc1f76aa9f71d68bc771a03435.js"></script>
+<script defer src="/js/shortcodes.137a8d21ce8b6decf7ded010b7f71a97e932f150a091f006f060ba26f1c79332.js" data-solitude-tag-runtime data-chartjs="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" data-abcjs="https://cdn.jsdelivr.net/npm/abcjs@6.6.4/dist/abcjs-basic-min.js"></script>
+
+
+  </body>
+</html>
