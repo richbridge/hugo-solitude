@@ -1,3 +1,7 @@
+git -C content/posts pull --ff-only origin main
+
+# git -C themes/solitude pull --ff-only origin main
+
 TODAY=$(date +%Y%m%d)
 
 git add .

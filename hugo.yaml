@@ -142,8 +142,8 @@ params:
         icon: {}
       group: {}
       recommendList:
-        - title: 开始使用 Solitude Hugo
-          url: /p/getting-started.html
+        - title: crawlee-javascript-使用教程
+          url: /r/crawlee-javascript-使用教程.html
           cover: /img/demo/cover-getting-started-v2.webp
           label: 迁移指南
           color: "#3b82f6"
