@@ -3,4 +3,4 @@
 	url = https://github.com/everfu/hugo-solitude.git
 [submodule "content/posts"]
 	path = content/posts
-	url = https://gitee.com/richfan/posts.git
+	url = https://richfan:5436c6b4761ab9b9d6149fd0a54b62e6@gitee.com/richfan/posts.git
